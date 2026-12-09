@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Octopart Concept Site</title>
 <meta name="description" content="Concept preview of Octopart's proposed Learn, Market Index, Community, Industry and Role hubs. Content and data are illustrative.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='36 2 18 18'%3E%3Ccircle cx='45.2' cy='11' r='8.2' fill='%233671b0'/%3E%3Ccircle cx='45.2' cy='11' r='3' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500;600&display=swap">
@@ -250,6 +252,33 @@ button{cursor:pointer}
 .fbottom{margin-top:40px;padding-top:20px;border-top:1px solid var(--slate-250);display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--slate-700);font-size:13px;align-items:center}
 .fbottom a{color:var(--slate-700)}
 
+/* Working-model additions */
+.concept a{color:#fff;text-decoration:underline}
+a.ext::after{content:"\2197";font-size:.85em;margin-left:3px;opacity:.75}
+.btn.ext::after{margin-left:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--slate-900);color:#fff;padding:12px 18px;border-radius:6px;box-shadow:var(--shadow-lg);font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:100;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sub-msg{font-size:13px;margin-top:8px}
+.sub-msg:empty{display:none}
+.sub-msg.ok{color:var(--emerald-700)}
+.sub-msg.err{color:var(--ruby-500)}
+.cta-band .sub-msg.ok{color:var(--emerald-200)}
+.cta-band .sub-msg.err{color:var(--ruby-100)}
+dialog.modal{border:0;border-radius:8px;padding:0;max-width:460px;width:calc(100% - 32px);box-shadow:var(--shadow-lg);color:var(--slate-800)}
+dialog.modal::backdrop{background:rgba(0,0,0,.25)}
+.modal-body{padding:28px;display:flex;flex-direction:column;gap:12px}
+.checklist li{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.checklist li svg{color:var(--emerald-700);margin-top:3px}
+.sitemap{margin-top:36px;padding-top:24px;border-top:1px solid var(--slate-250)}
+.sitemap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px;margin-top:12px}
+.sitemap-grid h5{margin:0 0 8px;font-size:13px;color:var(--slate-900)}
+.sitemap-grid a{display:block;color:var(--slate-800);font-size:13px;padding:2px 0}
+.dropzone{cursor:pointer}
+.dropzone:hover,.dropzone.drag{border-color:var(--lapiz-450);background:var(--lapiz-50)}
+.thread.flash{background:var(--lapiz-50)}
+.thread.mine{background:var(--slate-50)}
+.callout{background:var(--lapiz-50);border:1px solid var(--lapiz-100);border-radius:8px;padding:18px 20px}
+.social{display:flex;gap:16px;flex-wrap:wrap}
 @media (max-width:1100px){
   .comm{grid-template-columns:minmax(0,1fr)}
   .spaces{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
@@ -272,14 +301,14 @@ button{cursor:pointer}
 </head>
 <body>
 
-<div class="concept" role="note"><b>Concept preview</b> · Proposed Octopart Learn, Market Index, Community, Industry and Role hubs · Content, market data and community posts are illustrative</div>
+<div class="concept" role="note"><b>Concept preview</b> · Proposed Octopart Learn, Market Index, Community, Industry and Role hubs · Content, market data and community posts are illustrative · <a href="#sitemap">Site map</a></div>
 
 <header class="navbar" id="navbar">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="Octopart home">
       <svg viewBox="0 0 97 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g clip-path="url(#clipOcto)"><path fill="#0E1219" d="M8.28955 0.468865C6.54743 0.468337 4.84934 1.01651 3.436 2.03569C2.02265 3.05486 0.965776 4.49332 0.415182 6.14715C-0.135411 7.80098 -0.151784 9.58627 0.368387 11.2499C0.888557 12.9136 1.91888 14.3712 3.31329 15.4162C4.7077 16.4611 6.39545 17.0404 8.13729 17.0718C9.87913 17.1033 11.5867 16.5854 13.0179 15.5915C14.4491 14.5975 15.5313 13.1781 16.1111 11.5343C16.691 9.89048 16.739 8.10576 16.2484 6.43313C15.7435 4.71227 14.6953 3.20126 13.2606 2.12614C11.8259 1.05102 10.082 0.469604 8.28955 0.468865ZM8.28955 14.4502C7.16527 14.4504 6.06617 14.1171 5.13125 13.4922C4.19633 12.8674 3.46758 11.9792 3.03717 10.9399C2.60676 9.90069 2.49402 8.75706 2.71321 7.65368C2.9324 6.5503 3.47367 5.53675 4.26857 4.7412C5.06347 3.94564 6.0763 3.40383 7.17896 3.18427C8.28162 2.96471 9.42459 3.07728 10.4633 3.50772C11.502 3.93817 12.3899 4.66717 13.0145 5.60253C13.6391 6.53788 13.9725 7.63758 13.9725 8.76254C13.9709 10.2703 13.3717 11.7159 12.3063 12.7821C11.2409 13.8484 9.79639 14.4483 8.28955 14.4502Z"/><path fill="#0E1219" d="M80.7425 4.96034H77.9537C77.9505 4.96034 77.9474 4.96096 77.9444 4.96218C77.9415 4.9634 77.9388 4.96519 77.9366 4.96744C77.9343 4.9697 77.9325 4.97237 77.9313 4.97531C77.9301 4.97826 77.9295 4.98141 77.9295 4.9846V6.04739C77.118 5.48065 76.1799 5.122 75.1976 5.00295C74.2152 4.88391 73.2187 5.00812 72.2955 5.36467C71.3723 5.72122 70.5508 6.29919 69.9032 7.04779C69.2555 7.7964 68.8015 8.69272 68.5811 9.65798C68.3779 10.5441 68.3769 11.4646 68.5783 12.3511C68.7796 13.2376 69.1781 14.0673 69.7441 14.7785C70.3102 15.4896 71.0291 16.0639 71.8476 16.4587C72.666 16.8535 73.5628 17.0586 74.4714 17.0587C75.7091 17.0605 76.917 16.6791 77.9295 15.9668V17.0247C77.9295 17.0279 77.9301 17.0311 77.9313 17.034C77.9325 17.037 77.9343 17.0397 77.9366 17.0419C77.9388 17.0442 77.9415 17.0459 77.9444 17.0472C77.9474 17.0484 77.9505 17.049 77.9537 17.049H80.7425C80.7489 17.049 80.7551 17.0465 80.7596 17.0419C80.7642 17.0374 80.7667 17.0312 80.7667 17.0247V4.9846C80.7667 4.97816 80.7642 4.97199 80.7596 4.96744C80.7551 4.96289 80.7489 4.96034 80.7425 4.96034ZM77.9282 11.012C77.9266 11.9291 77.5612 12.8081 76.9122 13.4558C76.2632 14.1035 75.3838 14.4668 74.4672 14.466C73.5506 14.4652 72.6718 14.1003 72.0239 13.4515C71.3761 12.8027 71.0122 11.923 71.0122 11.0059C71.0122 10.0887 71.3761 9.20908 72.0239 8.56027C72.6718 7.91145 73.5506 7.54655 74.4672 7.54574C75.3838 7.54494 76.2632 7.9083 76.9122 8.55598C77.5612 9.20366 77.9266 10.0827 77.9282 10.9998V11.012Z"/><path fill="#0E1219" d="M61.1622 4.9591C59.9246 4.95777 58.7169 5.33914 57.7042 6.05101V4.98458C57.7042 4.97814 57.7016 4.97197 57.6971 4.96742C57.6925 4.96287 57.6864 4.96032 57.6799 4.96032H54.8912C54.885 4.96063 54.8791 4.96332 54.8748 4.96784C54.8705 4.97235 54.8681 4.97835 54.8681 4.98458V21.5537C54.8681 21.56 54.8705 21.566 54.8748 21.5705C54.8791 21.575 54.885 21.5777 54.8912 21.578H57.6799C57.6864 21.578 57.6925 21.5754 57.6971 21.5709C57.7016 21.5663 57.7042 21.5602 57.7042 21.5537V15.9644C58.4823 16.5077 59.3773 16.8602 60.3168 16.9931C61.2563 17.126 62.2139 17.0357 63.112 16.7295C64.0101 16.4232 64.8236 15.9097 65.4865 15.2304C66.1494 14.5511 66.6431 13.7252 66.9277 12.8195C67.2123 11.9138 67.2797 10.9537 67.1246 10.0171C66.9694 9.08046 66.596 8.19354 66.0346 7.42814C65.4732 6.66274 64.7396 6.04038 63.8931 5.61143C63.0466 5.18248 62.1111 4.95901 61.1622 4.9591ZM61.1622 14.466C60.2465 14.4647 59.3686 14.1006 58.7206 13.4533C58.0725 12.806 57.7071 11.9282 57.7042 11.0119V10.9998C57.7054 10.3157 57.9092 9.64732 58.2899 9.0791C58.6706 8.51088 59.2111 8.06833 59.8431 7.80737C60.4751 7.54641 61.1702 7.47875 61.8406 7.61295C62.511 7.74714 63.1266 8.07717 63.6096 8.56132C64.0926 9.04547 64.4213 9.66202 64.5543 10.3331C64.6872 11.0041 64.6184 11.6995 64.3565 12.3314C64.0946 12.9633 63.6513 13.5034 63.0828 13.8833C62.5143 14.2632 61.8459 14.466 61.1622 14.466Z"/><path fill="#0E1219" d="M88.9478 4.96294H88.8047C87.5671 4.96161 86.3593 5.34298 85.3467 6.05485V4.98478C85.3468 4.98165 85.3464 4.97852 85.3453 4.97558C85.3442 4.97265 85.3425 4.96996 85.3404 4.96769C85.3382 4.96542 85.3356 4.96361 85.3327 4.96238C85.3299 4.96114 85.3268 4.96051 85.3236 4.96051H82.5349C82.5285 4.96051 82.5223 4.96307 82.5177 4.96762C82.5132 4.97217 82.5106 4.97834 82.5106 4.98478V17.0225C82.5106 17.0289 82.5132 17.0351 82.5177 17.0397C82.5223 17.0442 82.5285 17.0468 82.5349 17.0468H85.3236C85.3268 17.0468 85.3299 17.0461 85.3327 17.0449C85.3356 17.0437 85.3382 17.0419 85.3404 17.0396C85.3425 17.0373 85.3442 17.0346 85.3453 17.0317C85.3464 17.0288 85.3468 17.0256 85.3467 17.0225V11C85.3496 10.0838 85.715 9.20596 86.3631 8.55864C87.0111 7.91133 87.889 7.5472 88.8047 7.54592H88.9454C88.9482 7.54731 88.9513 7.54803 88.9545 7.54803C88.9576 7.54803 88.9607 7.54731 88.9636 7.54592C88.9681 7.54144 88.9707 7.53533 88.9708 7.52893V4.98599C88.9705 4.97997 88.968 4.97428 88.9638 4.97002C88.9595 4.96576 88.9538 4.96323 88.9478 4.96294Z"/><path fill="#0E1219" d="M96.9748 4.96688H95.0711V0.446369C95.0713 0.443241 95.0708 0.440112 95.0697 0.437174C95.0686 0.434236 95.067 0.431549 95.0648 0.429279C95.0627 0.427008 95.0601 0.425201 95.0572 0.423967C95.0543 0.422734 95.0512 0.4221 95.0481 0.422104H92.2593C92.2529 0.422104 92.2467 0.42466 92.2422 0.429211C92.2376 0.433761 92.2351 0.439933 92.2351 0.446369V4.96688H90.3303C90.3238 4.96688 90.3177 4.96944 90.3131 4.97399C90.3086 4.97854 90.306 4.98471 90.306 4.99115V7.50133C90.306 7.50777 90.3086 7.51394 90.3131 7.51849C90.3177 7.52304 90.3238 7.5256 90.3303 7.5256H92.2339V17.0155C92.2339 17.0187 92.2345 17.0219 92.2357 17.0248C92.2369 17.0278 92.2387 17.0304 92.241 17.0327C92.2432 17.0349 92.2459 17.0367 92.2488 17.0379C92.2518 17.0392 92.2549 17.0398 92.2581 17.0398H95.0469C95.05 17.0398 95.0531 17.0392 95.056 17.0379C95.0589 17.0367 95.0615 17.0349 95.0636 17.0326C95.0658 17.0303 95.0674 17.0277 95.0685 17.0247C95.0696 17.0218 95.0701 17.0186 95.0699 17.0155V7.5256H96.9735C96.98 7.5256 96.9861 7.52304 96.9907 7.51849C96.9952 7.51394 96.9978 7.50777 96.9978 7.50133V4.99115C96.9978 4.98492 96.9954 4.97892 96.9911 4.9744C96.9868 4.96989 96.981 4.96719 96.9748 4.96688Z"/><path fill="#0E1219" d="M23.715 4.94269C22.7011 4.9421 21.7034 5.1967 20.8137 5.68306C19.9239 6.16942 19.1707 6.87192 18.6234 7.72589C18.0761 8.57986 17.7523 9.55786 17.6818 10.5699C17.6112 11.5819 17.7962 12.5954 18.2198 13.5171C18.6433 14.4388 19.2917 15.2391 20.1054 15.8444C20.919 16.4496 21.8718 16.8403 22.8759 16.9806C23.88 17.1208 24.9033 17.0061 25.8515 16.6469C26.7996 16.2877 27.6423 15.6956 28.3019 14.9252C28.304 14.923 28.3057 14.9205 28.3069 14.9177C28.3081 14.9149 28.3087 14.9119 28.3087 14.9088C28.3087 14.9058 28.3081 14.9028 28.3069 14.8999C28.3057 14.8971 28.304 14.8946 28.3019 14.8924L26.4989 13.0896C26.4964 13.0869 26.4934 13.0849 26.49 13.0836C26.4867 13.0824 26.4831 13.0819 26.4795 13.0823C26.4761 13.0826 26.4728 13.0836 26.4699 13.0852C26.467 13.0869 26.4645 13.0892 26.4625 13.092C26.017 13.675 25.3977 14.1012 24.6942 14.3089C23.9906 14.5166 23.2393 14.4951 22.5489 14.2475C21.8584 13.9998 21.2644 13.5389 20.8529 12.9314C20.4414 12.3238 20.2337 11.6011 20.2597 10.8676C20.2856 10.1341 20.544 9.42789 20.9975 8.85101C21.451 8.27414 22.076 7.85648 22.7823 7.65842C23.4886 7.46035 24.2395 7.49214 24.9266 7.74917C25.6136 8.00621 26.2012 8.47518 26.6044 9.08832C26.6061 9.09129 26.6086 9.09376 26.6115 9.09547C26.6145 9.09717 26.6179 9.09805 26.6213 9.09802C26.6284 9.09864 26.6353 9.09646 26.6407 9.09196L28.4595 7.2721C28.4633 7.26752 28.4655 7.26172 28.4655 7.25573C28.4655 7.24973 28.4633 7.24394 28.4595 7.23935C28.4437 7.21872 28.4255 7.19931 28.4086 7.17868C27.8433 6.4783 27.1281 5.91379 26.3158 5.5268C25.5035 5.13981 24.6147 4.9402 23.715 4.94269Z"/><path fill="#0E1219" d="M36.423 4.96688H34.5206V0.446369C34.5206 0.439933 34.518 0.433761 34.5135 0.429211C34.5089 0.42466 34.5028 0.422104 34.4963 0.422104H31.7076C31.7012 0.422104 31.695 0.42466 31.6904 0.429211C31.6859 0.433761 31.6833 0.439933 31.6833 0.446369V4.96688H29.7785C29.7721 4.96688 29.7659 4.96944 29.7614 4.97399C29.7568 4.97854 29.7542 4.98471 29.7542 4.99115V7.50133C29.7542 7.50777 29.7568 7.51394 29.7614 7.51849C29.7659 7.52304 29.7721 7.5256 29.7785 7.5256H31.6821V17.0155C31.6821 17.022 31.6847 17.0281 31.6892 17.0327C31.6938 17.0372 31.6999 17.0398 31.7064 17.0398H34.4951C34.5016 17.0398 34.5077 17.0372 34.5123 17.0327C34.5168 17.0281 34.5194 17.022 34.5194 17.0155V7.5256H36.423C36.4294 7.5256 36.4356 7.52304 36.4401 7.51849C36.4447 7.51394 36.4473 7.50777 36.4473 7.50133V4.99115C36.4473 4.98796 36.4466 4.98481 36.4454 4.98186C36.4442 4.97892 36.4424 4.97624 36.4401 4.97399C36.4379 4.97174 36.4352 4.96995 36.4323 4.96873C36.4293 4.96751 36.4262 4.96688 36.423 4.96688Z"/><path fill="#3671b0" d="M53.2078 9.58808H51.1066C50.9609 8.97969 50.7208 8.39795 50.3949 7.86407L51.8741 6.36694C51.8782 6.36246 51.8805 6.35662 51.8805 6.35056C51.8805 6.3445 51.8782 6.33865 51.8741 6.33418L49.9014 4.35539C49.8967 4.35121 49.8907 4.34891 49.8844 4.34891C49.8781 4.34891 49.8721 4.35121 49.8674 4.35539L48.3785 5.84525L48.3688 5.83918C48.3275 5.8137 48.2051 5.74333 48.2051 5.74333L48.1784 5.72756C47.6971 5.45563 47.1805 5.2515 46.6434 5.12094V3.05844C46.6434 3.05201 46.6408 3.04584 46.6363 3.04129C46.6317 3.03674 46.6256 3.03418 46.6191 3.03418H43.8461C43.8397 3.03418 43.8335 3.03674 43.829 3.04129C43.8244 3.04584 43.8219 3.05201 43.8219 3.05844V5.1076C43.2047 5.25256 42.6144 5.49501 42.0735 5.82583L40.6015 4.35903C40.5968 4.35485 40.5908 4.35255 40.5845 4.35255C40.5782 4.35255 40.5722 4.35485 40.5675 4.35903L38.596 6.33297C38.5916 6.3375 38.5891 6.3436 38.5891 6.34995C38.5891 6.3563 38.5916 6.3624 38.596 6.36694L40.051 7.84223C39.7207 8.38254 39.478 8.97179 39.332 9.58808H37.2574C37.2512 9.58839 37.2453 9.59108 37.241 9.5956C37.2368 9.60012 37.2344 9.60611 37.2344 9.61234V12.4028C37.2344 12.409 37.2368 12.415 37.241 12.4195C37.2453 12.424 37.2512 12.4267 37.2574 12.427H39.3368C39.4865 13.0397 39.7321 13.6248 40.0643 14.1608L38.596 15.6518C38.5918 15.6565 38.5895 15.6625 38.5895 15.6688C38.5895 15.6751 38.5918 15.6811 38.596 15.6858L40.5687 17.6585C40.5709 17.6609 40.5735 17.6628 40.5765 17.664C40.5794 17.6653 40.5825 17.666 40.5857 17.666C40.5889 17.666 40.5921 17.6653 40.595 17.664C40.5979 17.6628 40.6005 17.6609 40.6027 17.6585L42.0904 16.1699C42.6275 16.4988 43.213 16.7408 43.8255 16.8869V18.9725C43.8255 18.9756 43.8262 18.9787 43.8274 18.9816C43.8286 18.9844 43.8304 18.987 43.8327 18.9892C43.835 18.9914 43.8377 18.993 43.8406 18.9941C43.8435 18.9952 43.8466 18.9957 43.8498 18.9955H46.607C46.6101 18.9957 46.6133 18.9952 46.6162 18.9941C46.6191 18.993 46.6218 18.9914 46.6241 18.9892C46.6263 18.987 46.6282 18.9844 46.6294 18.9816C46.6306 18.9787 46.6313 18.9756 46.6312 18.9725V16.8918C47.247 16.7469 47.8359 16.5053 48.376 16.1759L49.8601 17.65C49.8623 17.6524 49.8649 17.6543 49.8678 17.6555C49.8708 17.6568 49.8739 17.6575 49.8771 17.6575C49.8803 17.6575 49.8835 17.6568 49.8864 17.6555C49.8893 17.6543 49.8919 17.6524 49.8941 17.65L51.8668 15.6773C51.871 15.6726 51.8733 15.6666 51.8733 15.6603C51.8733 15.6541 51.871 15.648 51.8668 15.6433L50.3949 14.1498C50.7202 13.6183 50.9603 13.039 51.1066 12.4331H53.2078C53.2143 12.4331 53.2205 12.4306 53.225 12.426C53.2295 12.4215 53.2321 12.4153 53.2321 12.4089V9.61841C53.233 9.61476 53.2331 9.61094 53.2323 9.60725C53.2315 9.60357 53.2299 9.60012 53.2276 9.59717C53.2252 9.59423 53.2222 9.59187 53.2188 9.59029C53.2154 9.58872 53.2116 9.58796 53.2078 9.58808ZM45.2332 13.9339C44.6558 13.9339 44.0913 13.7625 43.6111 13.4415C43.131 13.1205 42.7568 12.6642 42.5358 12.1304C42.3148 11.5966 42.257 11.0092 42.3696 10.4425C42.4823 9.87576 42.7604 9.3552 43.1687 8.94662C43.577 8.53805 44.0973 8.25981 44.6636 8.14708C45.23 8.03435 45.8171 8.09221 46.3506 8.31333C46.8841 8.53445 47.3401 8.9089 47.6609 9.38933C47.9817 9.86977 48.1529 10.4346 48.1529 11.0124C48.1523 11.787 47.8445 12.5298 47.2971 13.0775C46.7497 13.6252 46.0074 13.9332 45.2332 13.9339Z"/></g><defs><clipPath id="clipOcto"><rect width="97" height="22" fill="white"/></clipPath></defs></svg>
     </a>
-    <form class="nav-search" role="search" onsubmit="return false">
+    <form class="nav-search" role="search" data-search="octopart">
       <label class="sr-only" for="navq">Search parts</label>
       <input id="navq" type="search" placeholder="Search parts, guides, threads and more">
       <button type="submit" aria-label="Search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
@@ -289,8 +318,8 @@ button{cursor:pointer}
         <button class="menu-btn" aria-expanded="false" aria-haspopup="true" data-dd="dd-resources"><span class="lbl">Resources</span><svg class="ico" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="dd-panel" role="menu">
           <a class="dd-item" role="menuitem" href="#bom"><b>BOM Tool</b><span>Cost your BOM with best offers and prefilled carts</span></a>
-          <a class="dd-item" role="menuitem" href="#home"><b>API</b><span>Instant electronic part data for design and sourcing</span></a>
-          <a class="dd-item" role="menuitem" href="#learn"><b>The Pulse</b><span>Blog for PCB design, components, and industry trends</span></a>
+          <a class="dd-item" role="menuitem" href="https://octopart.com/api" target="_blank" rel="noopener"><b class="ext">API</b><span>Instant electronic part data for design and sourcing</span></a>
+          <a class="dd-item" role="menuitem" href="https://octopart.com/pulse" target="_blank" rel="noopener"><b class="ext">The Pulse</b><span>Blog for PCB design, components, and industry trends</span></a>
           <div class="dd-sep"></div>
           <a class="dd-item" role="menuitem" href="#learn"><b>Learn <i class="new">New</i></b><span>Guides, Octopedia, Academy courses and webinars</span></a>
           <a class="dd-item" role="menuitem" href="#market"><b>Market Index <i class="new">New</i></b><span>Free monthly lead-time and price signals by category</span></a>
@@ -300,16 +329,16 @@ button{cursor:pointer}
       <div class="dropdown" id="dd-browse">
         <button class="menu-btn" aria-expanded="false" aria-haspopup="true" data-dd="dd-browse"><span class="lbl">Browse</span><svg class="ico" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="dd-panel" role="menu">
-          <a class="dd-item" role="menuitem" href="#home"><b>Electronic Parts by Category</b><span>Browse parts by function and type</span></a>
-          <a class="dd-item" role="menuitem" href="#home"><b>Manufacturers</b><span>Explore parts by manufacturer</span></a>
-          <a class="dd-item" role="menuitem" href="#home"><b>Distributors</b><span>Find authorized sellers and availability</span></a>
+          <a class="dd-item" role="menuitem" href="https://octopart.com/electronic-parts" target="_blank" rel="noopener"><b class="ext">Electronic Parts by Category</b><span>Browse parts by function and type</span></a>
+          <a class="dd-item" role="menuitem" href="https://octopart.com/manufacturers" target="_blank" rel="noopener"><b class="ext">Manufacturers</b><span>Explore parts by manufacturer</span></a>
+          <a class="dd-item" role="menuitem" href="https://octopart.com/distributors" target="_blank" rel="noopener"><b class="ext">Distributors</b><span>Find authorized sellers and availability</span></a>
           <div class="dd-sep"></div>
           <a class="dd-item" role="menuitem" href="#industries"><b>Industries <i class="new">New</i></b><span>Standards, qualified parts and news for 8 markets</span></a>
           <a class="dd-item" role="menuitem" href="#roles"><b>Roles <i class="new">New</i></b><span>A home page for engineers, buyers and planners</span></a>
         </div>
       </div>
-      <a class="btn btn-secondary btn-sm" href="#home">Sign In</a>
-      <a class="btn btn-primary btn-sm" href="#home">Sign up</a>
+      <button class="btn btn-secondary btn-sm" type="button" data-signin="in">Sign In</button>
+      <button class="btn btn-primary btn-sm" type="button" data-signin="up">Sign up</button>
     </div>
   </div>
 </header>
@@ -332,13 +361,13 @@ button{cursor:pointer}
   <div class="hero">
     <div class="wrap">
       <h1>Smarter Search for Electronic Components</h1>
-      <form class="hero-search" role="search" onsubmit="return false">
+      <form class="hero-search" role="search" data-search="octopart">
         <label class="sr-only" for="hq">Search parts</label>
         <input id="hq" type="search" placeholder="Search by part number, keyword or category">
         <button class="btn btn-primary" type="submit"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Search</span></button>
       </form>
-      <div class="try"><span>Try:</span><a href="#home" class="mono">MAX232</a><a href="#home" class="mono">category:"ceramic Capacitors"</a><a href="#home" class="mono">100mA fuse</a><a href="#home" class="mono">18AWG wire shielded</a></div>
-      <div class="role-start" id="home-roles"><span class="lbl">New · Start from your role:</span></div>
+      <div class="try"><span>Try:</span><a target="_blank" rel="noopener" href="https://octopart.com/search?q=MAX232" class="mono">MAX232</a><a target="_blank" rel="noopener" href="https://octopart.com/search?q=category%3A%22ceramic%20Capacitors%22" class="mono">category:"ceramic Capacitors"</a><a target="_blank" rel="noopener" href="https://octopart.com/search?q=100mA%20fuse" class="mono">100mA fuse</a><a target="_blank" rel="noopener" href="https://octopart.com/search?q=18AWG%20wire%20shielded" class="mono">18AWG wire shielded</a></div>
+      <div class="role-start" id="home-roles"></div>
     </div>
   </div>
 
@@ -347,15 +376,15 @@ button{cursor:pointer}
       <div class="sec-head"><div><h2>This Month on Octopart</h2><p>Market signals, guides and peer answers, picked by our editors.</p></div></div>
       <div class="grid g-auto-lg">
         <a class="card card-link" href="#market"><span class="tags"><span class="tag tag-blue">Market Index</span><span class="sample">Sample data</span></span><span class="card-title">December Index: Memory and MCU Lead Times Still Rising</span><span class="meta">Free · Monthly · Built from offers across 670+ distributors</span></a>
-        <a class="card card-link" href="#learn"><span class="tags"><span class="tag tag-blue">Octopedia</span></span><span class="card-title">AEC-Q100 Explained: What the Temperature Grades Mean for Your Design</span><span class="meta">Guide · 8 min read</span></a>
-        <a class="card card-link" href="#community"><span class="tags"><span class="tag tag-blue">Community</span><span class="tag tag-green">Accepted answer</span></span><span class="card-title">Is AEC-Q100 Grade 1 enough for an ECU mounted near the exhaust manifold?</span><span class="meta">Automotive &amp; EV space · 12 answers</span></a>
+        <a class="card card-link" href="#article/aec-q100-explained"><span class="tags"><span class="tag tag-blue">Octopedia</span></span><span class="card-title">AEC-Q100 Explained: What the Temperature Grades Mean for Your Design</span><span class="meta">Guide · 8 min read</span></a>
+        <a class="card card-link" href="#community/post/p1"><span class="tags"><span class="tag tag-blue">Community</span><span class="tag tag-green">Accepted answer</span></span><span class="card-title">Is AEC-Q100 Grade 1 enough for an ECU mounted near the exhaust manifold?</span><span class="meta">Automotive &amp; EV space · 12 answers</span></a>
       </div>
     </div>
   </div>
 
   <div class="section alt">
     <div class="wrap">
-      <div class="sec-head"><div><h2>Trending Parts</h2></div></div>
+      <div class="sec-head"><div><h2>Trending Parts</h2><p>Opens live results on octopart.com.</p></div></div>
       <div class="grid g-auto-sm" id="trending"></div>
     </div>
   </div>
@@ -369,7 +398,7 @@ button{cursor:pointer}
 
   <div class="section alt">
     <div class="wrap">
-      <div class="sec-head"><div><h2>Popular Categories</h2></div><a class="link-arrow" href="#home">View All<svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+      <div class="sec-head"><div><h2>Popular Categories</h2></div><a class="link-arrow ext" target="_blank" rel="noopener" href="https://octopart.com/electronic-parts">View All</a></div>
       <div class="grid g-auto-sm" id="categories"></div>
     </div>
   </div>
@@ -389,16 +418,16 @@ button{cursor:pointer}
 
   <div class="section alt">
     <div class="wrap">
-      <div class="sec-head"><div><h2>Top Distributors</h2></div><a class="link-arrow" href="#home">View All<svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+      <div class="sec-head"><div><h2>Top Distributors</h2></div><a class="link-arrow ext" target="_blank" rel="noopener" href="https://octopart.com/distributors">View All</a></div>
       <div class="name-list" id="distributors"></div>
-      <div class="sec-head" style="margin-top:32px"><div><h2>Top Manufacturers</h2></div><a class="link-arrow" href="#home">View All<svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+      <div class="sec-head" style="margin-top:32px"><div><h2>Top Manufacturers</h2></div><a class="link-arrow ext" target="_blank" rel="noopener" href="https://octopart.com/manufacturers">View All</a></div>
       <div class="name-list" id="manufacturers"></div>
     </div>
   </div>
 
   <div class="section">
     <div class="wrap">
-      <div class="sec-head"><div><h2>The Pulse</h2><p>Stay informed with our expert insights: blogs, guides, podcasts, articles, and interviews.</p></div><a class="link-arrow" href="#learn">Explore the latest<svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+      <div class="sec-head"><div><h2>The Pulse</h2><p>Stay informed with our expert insights: blogs, guides, podcasts, articles, and interviews.</p></div><a class="link-arrow ext" target="_blank" rel="noopener" href="https://octopart.com/pulse">Explore the latest</a></div>
       <div class="grid g-auto-lg" id="pulse-home"></div>
     </div>
   </div>
@@ -407,6 +436,7 @@ button{cursor:pointer}
     <div class="wrap" style="max-width:980px">
       <h2 style="font-size:20px;margin-bottom:10px">About Octopart</h2>
       <p class="muted">For over 18 years, Octopart has connected engineers and purchasers with electronic components. As a leading electronic parts search engine and component sourcing platform, it helps users search, compare, and source millions of electronic parts in one place. Through aggregated up-to-date pricing, availability, technical specifications, and reference designs from hundreds of authorized distributors, thousands of component manufacturers, and trusted data partners, Octopart provides the most complete, accurate, and up-to-date view of the global electronics supply chain.</p>
+      <p style="margin-top:10px"><a class="ext" target="_blank" rel="noopener" href="https://octopart.com/about">About Octopart</a></p>
     </div>
   </div>
 </section>
@@ -421,7 +451,7 @@ button{cursor:pointer}
         <div>
           <h1 class="h1" id="ind-title">Automotive &amp; EV Electronics</h1>
           <p class="lede" id="ind-intro"></p>
-          <form class="scoped-search" role="search" onsubmit="return false">
+          <form class="scoped-search" role="search" data-search="octopart">
             <label class="sr-only" for="indq">Search this industry</label>
             <input id="indq" type="search" placeholder="Search qualified parts, MPNs or topics">
             <button class="btn btn-primary" type="submit">Search</button>
@@ -443,7 +473,7 @@ button{cursor:pointer}
 
   <div class="section">
     <div class="wrap">
-      <div class="sec-head"><div><h2 id="ind-std-h">Standards Navigator</h2><p>Plain-English guides to the qualifications and topics that matter here — each linked to parts that meet them.</p></div></div>
+      <div class="sec-head"><div><h2>Standards Navigator</h2><p>Plain-English guides to the qualifications and topics that matter here, each linked to parts that meet them.</p></div></div>
       <div class="grid g-auto-sm" id="ind-standards"></div>
     </div>
   </div>
@@ -459,15 +489,16 @@ button{cursor:pointer}
   <div class="section">
     <div class="wrap split">
       <div>
-        <div class="sec-head"><div><p class="eyebrow">Octopart Community</p><h2 id="ind-space-h">Automotive &amp; EV Space</h2></div><div class="head-actions"><a class="btn btn-primary btn-sm" href="#community">Ask a Question</a><a class="btn btn-secondary btn-sm" href="#community">Join the Space</a></div></div>
+        <div class="sec-head"><div><p class="eyebrow">Octopart Community</p><h2 id="ind-space-h">Automotive &amp; EV Space</h2></div><div class="head-actions"><a class="btn btn-primary btn-sm" href="#community/ask" id="ind-ask">Ask a Question</a><button class="btn btn-secondary btn-sm" type="button" id="ind-join" data-join="automotive">Join the Space</button></div></div>
         <div class="card feed" id="ind-threads"></div>
       </div>
       <div class="side-stack">
-        <div class="cta-band">
+        <div class="cta-band sub-form">
           <h3 id="ind-brief-h">Get the Automotive &amp; EV Brief</h3>
           <p>Monthly: lead-time moves, lifecycle notices and standards updates for this market.</p>
-          <div class="form-row"><label class="sr-only" for="ind-email">Work email</label><input class="input" id="ind-email" type="email" placeholder="Work email"><button class="btn btn-light" type="button">Subscribe</button></div>
-          <label class="consent"><input type="checkbox"><span>I agree to receive this newsletter by email and accept the <a href="#home">Privacy Policy</a>. I can unsubscribe at any time.</span></label>
+          <div class="form-row"><label class="sr-only" for="ind-email">Work email</label><input class="input" id="ind-email" type="email" placeholder="Work email"><button class="btn btn-light" type="button" data-sub="industry brief">Subscribe</button></div>
+          <label class="consent"><input type="checkbox"><span>I agree to receive this newsletter by email and accept the <a class="ext" target="_blank" rel="noopener" href="https://www.altium.com/privacy-policy">Privacy Policy</a>. I can unsubscribe at any time.</span></label>
+          <p class="sub-msg" role="status"></p>
         </div>
         <div class="card">
           <h3>Watch Your BOM</h3>
@@ -497,7 +528,7 @@ button{cursor:pointer}
         <div class="card" aria-live="polite">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="font-size:16px" id="role-week-h">This Week for Buyers</h2><svg class="ico ico-lg" viewBox="0 0 24 24" style="color:var(--lapiz-500)"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
           <div id="role-week" style="margin-top:6px"></div>
-          <a class="link-arrow small" href="#learn" style="margin-top:12px">Personalize My Feed<svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <button class="text-btn" type="button" data-signin="in" style="margin-top:12px">Personalize My Feed →</button>
         </div>
       </div>
     </div>
@@ -517,7 +548,7 @@ button{cursor:pointer}
         <div class="tbl-wrap" id="role-panel"></div>
       </div>
       <div>
-        <div class="sec-head"><div><p class="eyebrow">Octopart Community</p><h2 id="role-space-h">Procurement Space</h2></div></div>
+        <div class="sec-head"><div><p class="eyebrow">Octopart Community</p><h2 id="role-space-h">Procurement Space</h2></div><a class="btn btn-secondary btn-sm" href="#community" id="role-space-link">Open the Space</a></div>
         <div class="card feed" id="role-threads"></div>
       </div>
     </div>
@@ -525,7 +556,7 @@ button{cursor:pointer}
 
   <div class="section">
     <div class="wrap">
-      <div class="sec-head"><div><p class="eyebrow">Octopart Academy</p><h2 id="role-path-h">The Procurement Path</h2><p>Four self-paced modules built on the Octopart Edge webinar series. Finish all four to earn a certificate you can share on LinkedIn.</p></div><a class="btn btn-primary" href="#learn">Start the Path</a></div>
+      <div class="sec-head"><div><p class="eyebrow">Octopart Academy</p><h2 id="role-path-h">The Procurement Path</h2><p>Four self-paced modules built on the Octopart Edge webinar series. Finish all four to earn a certificate you can share on LinkedIn.</p></div><a class="btn btn-primary" href="#learn" id="role-path-btn">Start the Path</a></div>
       <div class="steps" id="role-path"></div>
     </div>
   </div>
@@ -536,41 +567,37 @@ button{cursor:pointer}
   <div class="page-head">
     <div class="wrap">
       <div class="crumbs"><a href="#home">Home</a> / Learn</div>
-      <div class="head-row">
-        <div>
-          <p class="eyebrow">Learn</p>
-          <h1 class="h1">Learn from People Who Build Hardware</h1>
-          <p class="lede">Guides, Octopedia explainers, Academy courses, webinars and podcasts for engineers and buyers — written by practitioners and reviewed by our editors.</p>
-          <form class="scoped-search" role="search" onsubmit="return false"><label class="sr-only" for="lq">Search Learn</label><input id="lq" type="search" placeholder="Search guides, explainers and courses"><button class="btn btn-primary" type="submit">Search</button></form>
-        </div>
-      </div>
+      <p class="eyebrow">Learn</p>
+      <h1 class="h1">Learn from People Who Build Hardware</h1>
+      <p class="lede">Guides, Octopedia explainers, Academy courses, webinars and podcasts for engineers and buyers, written by practitioners and reviewed by our editors.</p>
+      <form class="scoped-search" role="search" data-search="learn"><label class="sr-only" for="lq">Search Learn</label><input id="lq" type="search" placeholder="Search guides, explainers and courses"><button class="btn btn-primary" type="submit">Search</button></form>
     </div>
   </div>
 
-  <div class="section">
+  <div class="section" id="learn-latest">
     <div class="wrap">
-      <div class="sec-head"><div><h2>Latest in Learn</h2><p>Filter by format.</p></div></div>
+      <div class="sec-head"><div><h2>Latest in Learn</h2><p id="learn-count">Filter by format.</p></div></div>
       <div class="tabbar" id="learn-filters" role="group" aria-label="Filter by format"></div>
       <div class="grid g-auto" id="learn-grid"></div>
     </div>
   </div>
 
-  <div class="section alt">
+  <div class="section alt" id="octopedia">
     <div class="wrap">
-      <div class="sec-head"><div><p class="eyebrow">Octopedia</p><h2>The Component Glossary, Linked to Live Parts</h2><p>Short, cited definitions of the terms you meet on every BOM. Pick a term.</p></div></div>
+      <div class="sec-head"><div><p class="eyebrow">Octopedia</p><h2>The Component Glossary, Linked to Live Parts</h2><p>Short definitions of the terms you meet on every BOM. Pick a term.</p></div></div>
       <div class="term-list" id="terms" role="group" aria-label="Glossary terms"></div>
       <div class="term-def" id="term-def" aria-live="polite"></div>
     </div>
   </div>
 
-  <div class="section">
+  <div class="section" id="academy">
     <div class="wrap">
       <div class="sec-head"><div><p class="eyebrow">Octopart Academy</p><h2>Learning Paths and Certificates</h2><p>Self-paced paths for each role. Complete a path to earn a shareable certificate.</p></div></div>
       <div class="grid g-auto" id="paths"></div>
     </div>
   </div>
 
-  <div class="section alt">
+  <div class="section alt" id="webinars-sec">
     <div class="wrap split-even">
       <div>
         <div class="sec-head"><div><h2>Webinars · Octopart Edge</h2><p>On-demand training from the Octopart Edge series.</p></div></div>
@@ -585,7 +612,7 @@ button{cursor:pointer}
 
   <div class="section">
     <div class="wrap">
-      <div class="sec-head"><div><h2>From The Pulse</h2><p>The latest articles from the Octopart blog.</p></div></div>
+      <div class="sec-head"><div><h2>From The Pulse</h2><p>The latest articles from the Octopart blog.</p></div><a class="link-arrow ext" target="_blank" rel="noopener" href="https://octopart.com/pulse">Visit The Pulse</a></div>
       <div class="grid g-auto-lg" id="pulse-learn"></div>
     </div>
   </div>
@@ -600,9 +627,9 @@ button{cursor:pointer}
         <div>
           <p class="eyebrow">Free · Monthly · <span class="sample">Sample data</span></p>
           <h1 class="h1">Octopart Market Index: December 2026</h1>
-          <p class="lede">Lead time, stock depth and price movement by component category, built from offers across 670+ distributors — free, every month, with an open methodology.</p>
+          <p class="lede">Lead time, stock depth and price movement by component category, built from offers across 670+ distributors. Free, every month, with an open methodology.</p>
         </div>
-        <div class="head-actions"><a class="btn btn-secondary" href="#market-method">Read the Methodology</a><a class="btn btn-primary" href="#market">Download the Report</a></div>
+        <div class="head-actions"><a class="btn btn-secondary" href="#market-method">Read the Methodology</a><button class="btn btn-primary" type="button" data-download="market">Download the Report (CSV)</button></div>
       </div>
     </div>
   </div>
@@ -618,7 +645,7 @@ button{cursor:pointer}
       <div class="sec-head"><div><h2>Categories</h2><p>Click Watch to get an alert when a category moves.</p></div><div class="tabbar" id="mkt-filters" role="group" aria-label="Filter categories" style="margin:0"></div></div>
       <div class="tbl-wrap">
         <table class="tbl">
-          <thead><tr><th scope="col">Category</th><th scope="col">Group</th><th scope="col">Lead Time</th><th scope="col">Stock Depth</th><th scope="col">Median Price</th><th scope="col">12-Month Lead-Time Trend</th><th scope="col"><span class="sr-only">Watch</span></th></tr></thead>
+          <thead><tr><th scope="col">Category</th><th scope="col">Group</th><th scope="col">Lead Time</th><th scope="col">Stock Depth</th><th scope="col">Median Price</th><th scope="col">12-Month Lead-Time Trend</th><th scope="col">Alerts</th></tr></thead>
           <tbody id="mkt-rows"></tbody>
         </table>
       </div>
@@ -644,13 +671,14 @@ button{cursor:pointer}
           <p class="eyebrow">Quarterly Market Outlook</p>
           <h3 style="margin:6px 0">Live Webinar with [Analyst Name], [Firm] · [Date]</h3>
           <p class="muted">What moved this quarter, what to expect next, and your questions answered live.</p>
-          <div class="head-actions" style="margin-top:12px"><a class="btn btn-primary btn-sm" href="#learn">Register</a><a class="btn btn-secondary btn-sm" href="#community">Submit a Question</a></div>
+          <div class="head-actions" style="margin-top:12px"><a class="btn btn-primary btn-sm" href="#article/quarterly-market-outlook-with-analyst-name">Register</a><a class="btn btn-secondary btn-sm" href="#community/ask/ama">Submit a Question</a></div>
         </div>
-        <div class="cta-band">
+        <div class="cta-band sub-form">
           <h3>Get Market Index Alerts</h3>
           <p>A short email the day the Index updates, plus alerts for the categories you watch.</p>
-          <div class="form-row"><label class="sr-only" for="mkt-email">Work email</label><input class="input" id="mkt-email" type="email" placeholder="Work email"><button class="btn btn-light" type="button">Subscribe</button></div>
-          <label class="consent"><input type="checkbox"><span>I agree to receive Market Index emails and accept the <a href="#home">Privacy Policy</a>. I can unsubscribe at any time.</span></label>
+          <div class="form-row"><label class="sr-only" for="mkt-email">Work email</label><input class="input" id="mkt-email" type="email" placeholder="Work email"><button class="btn btn-light" type="button" data-sub="Market Index alerts">Subscribe</button></div>
+          <label class="consent"><input type="checkbox"><span>I agree to receive Market Index emails and accept the <a class="ext" target="_blank" rel="noopener" href="https://www.altium.com/privacy-policy">Privacy Policy</a>. I can unsubscribe at any time.</span></label>
+          <p class="sub-msg" role="status"></p>
         </div>
       </div>
     </div>
@@ -668,7 +696,7 @@ button{cursor:pointer}
           <h1 class="h1">Ask, Answer and Review with Peers</h1>
           <p class="lede">Spaces for every industry and role, upvoted answers from verified engineers and buyers, peer BOM reviews and monthly AMAs with experts.</p>
         </div>
-        <div class="head-actions"><a class="btn btn-primary" href="#community" id="ask-btn">Ask a Question</a><a class="btn btn-secondary" href="#community">Community Guidelines</a></div>
+        <div class="head-actions"><a class="btn btn-primary" href="#community/ask">Ask a Question</a><a class="btn btn-secondary" href="#community/guidelines">Community Guidelines</a></div>
       </div>
     </div>
   </div>
@@ -676,12 +704,14 @@ button{cursor:pointer}
     <div class="wrap comm">
       <aside class="spaces" aria-label="Spaces" id="spaces"></aside>
       <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
-        <div class="card composer">
+        <form class="card composer" id="composer" style="flex-wrap:wrap">
           <span class="avatar" aria-hidden="true">You</span>
           <label class="sr-only" for="compose">Ask a question</label>
-          <input class="input" id="compose" style="flex:1" placeholder="Ask a question or share a BOM for review…">
-          <button class="btn btn-primary btn-sm" type="button">Post</button>
-        </div>
+          <input class="input" id="compose" style="flex:1 1 240px" placeholder="Ask a question or share a BOM for review…" maxlength="160">
+          <label class="sr-only" for="compose-space">Post to space</label>
+          <select class="input" id="compose-space" style="flex:0 1 200px"></select>
+          <button class="btn btn-primary btn-sm" type="submit">Post</button>
+        </form>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
           <h2 style="font-size:18px" id="feed-h">All Spaces</h2>
           <div class="tabbar" id="sorts" role="group" aria-label="Sort posts" style="margin:0"></div>
@@ -697,7 +727,7 @@ button{cursor:pointer}
           <h3 style="margin-bottom:6px">Top Contributors This Month</h3>
           <div id="contributors"></div>
         </div>
-        <div class="card">
+        <div class="card" id="community-guidelines" tabindex="-1">
           <h3 style="margin-bottom:6px">How the Community Works</h3>
           <ul class="small" style="display:flex;flex-direction:column;gap:8px">
             <li><b>Verified flair</b> for engineers, buyers and manufacturer staff.</li>
@@ -722,7 +752,7 @@ button{cursor:pointer}
           <h1 class="h1">Source your entire BOM in seconds</h1>
           <p class="lede">Streamline your procurement workflow with intelligent part matching, automated offer selection, and unmatched data accuracy.</p>
         </div>
-        <div class="head-actions"><a class="btn btn-secondary" href="#learn">Getting Started Guide</a></div>
+        <div class="head-actions"><a class="btn btn-secondary" href="#article/getting-started-with-the-bom-tool">Getting Started Guide</a></div>
       </div>
     </div>
   </div>
@@ -732,19 +762,21 @@ button{cursor:pointer}
       <div class="card" style="padding:28px">
         <h2 style="font-size:20px">Welcome to the Octopart BOM Tool</h2>
         <p class="muted" style="margin:4px 0 18px">Effortlessly source your entire BOM using the world’s most comprehensive offer network</p>
-        <div class="dropzone">
-          <svg class="ico" viewBox="0 0 24 24" style="width:32px;height:32px;color:var(--lapiz-500)"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/><polyline points="16 16 12 12 8 16"/></svg>
+        <label class="dropzone" id="dropzone" for="bomfile">
+          <svg class="ico" viewBox="0 0 24 24" style="width:32px;height:32px;color:var(--lapiz-500)"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
           <b style="color:var(--slate-900)">Upload file</b>
           <span class="small muted">XLSX, CSV, and JSON, max size 5MB</span>
           <span class="small muted">One saved BOM limit: a new upload replaces the existing file</span>
-        </div>
-        <div class="head-actions" style="margin-top:16px"><button class="btn btn-primary" type="button" id="try-sample">Try Sample BOM</button><button class="btn btn-secondary" type="button">Create New BOM</button></div>
+          <span class="small" style="color:var(--lapiz-500);font-weight:500">Click to choose a file, or drop it here</span>
+        </label>
+        <input class="sr-only" type="file" id="bomfile" accept=".xlsx,.csv,.json">
+        <div class="head-actions" style="margin-top:16px"><button class="btn btn-primary" type="button" id="try-sample">Try Sample BOM</button><a class="btn btn-secondary ext" target="_blank" rel="noopener" href="https://octopart.com/bom-tool">Create New BOM</a></div>
       </div>
       <div class="side-stack">
         <div class="card">
           <h3>Set Preferred Distributors</h3>
           <p class="muted" style="margin:6px 0 12px">BOM Tool starts sourcing from your selected distributors</p>
-          <button class="btn btn-secondary btn-sm" type="button">Manage Preferred Distributors</button>
+          <a class="btn btn-secondary btn-sm ext" target="_blank" rel="noopener" href="https://octopart.com/bom-tool">Manage Preferred Distributors</a>
         </div>
         <div class="card" style="background:var(--lapiz-50);border-color:var(--lapiz-100)">
           <span class="new">New</span>
@@ -757,7 +789,7 @@ button{cursor:pointer}
 
   <div class="section alt health" id="health">
     <div class="wrap">
-      <div class="sec-head"><div><p class="eyebrow">BOM Health Check · Sample BOM</p><h2 id="health-h">Body Control Module, Rev B</h2><p id="health-sum"></p></div><div class="head-actions"><a class="btn btn-secondary btn-sm" href="#community">Ask the Community to Review</a><button class="btn btn-primary btn-sm" type="button">Export to ERP</button></div></div>
+      <div class="sec-head"><div><p class="eyebrow" id="health-eyebrow">BOM Health Check · Sample BOM</p><h2 id="health-h">Body Control Module, Rev B</h2><p id="health-sum"></p></div><div class="head-actions"><a class="btn btn-secondary btn-sm" href="#community/ask/bom">Ask the Community to Review</a><button class="btn btn-primary btn-sm" type="button" data-download="bom">Export to ERP (CSV)</button></div></div>
       <div class="tbl-wrap">
         <table class="tbl">
           <thead><tr><th scope="col">Line</th><th scope="col">Part</th><th scope="col">Qty</th><th scope="col">Lifecycle</th><th scope="col">Availability</th><th scope="col">Risk</th><th scope="col">Next Step</th></tr></thead>
@@ -799,7 +831,7 @@ button{cursor:pointer}
       <div class="grid g-auto">
         <a class="card card-link" href="#learn"><span class="tag tag-blue" style="align-self:flex-start">Learn</span><span class="card-title">BOM Best-Practice Guides</span><span class="meta">From MOQ and packaging to last-time buys: a guide linked to every risk flag.</span></a>
         <a class="card card-link" href="#market"><span class="tag tag-blue" style="align-self:flex-start">Market Index</span><span class="card-title">Category Signals on Every Line</span><span class="meta">See whether lead times for each part’s category are rising, stable or easing.</span></a>
-        <a class="card card-link" href="#community"><span class="tag tag-blue" style="align-self:flex-start">Community</span><span class="card-title">Peer BOM Reviews</span><span class="meta">Share a BOM with the Community and get single-source and alternate suggestions.</span></a>
+        <a class="card card-link" href="#community/s/bom"><span class="tag tag-blue" style="align-self:flex-start">Community</span><span class="card-title">Peer BOM Reviews</span><span class="meta">Share a BOM with the Community and get single-source and alternate suggestions.</span></a>
       </div>
     </div>
   </div>
@@ -822,7 +854,35 @@ button{cursor:pointer}
     <div class="wrap" style="text-align:center;max-width:760px">
       <h2 style="font-size:24px">Ready to transform your BOM management?</h2>
       <p class="muted" style="margin:8px 0 18px">Join thousands of professionals who’ve streamlined their procurement process with the new Octopart BOM Tool.</p>
-      <a class="btn btn-primary" href="#bom">Try for Free</a>
+      <a class="btn btn-primary ext" target="_blank" rel="noopener" href="https://octopart.com/bom-tool">Try for Free</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARTICLE (template for every guide, webinar, course and tool) ============ -->
+<section class="view" id="view-article" aria-label="Article">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="crumbs" id="art-crumbs"></div>
+      <p class="eyebrow" id="art-eyebrow"></p>
+      <h1 class="h1" id="art-title"></h1>
+      <p class="lede" id="art-meta"></p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="wrap split">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="callout" id="art-callout"></div>
+        <div>
+          <h2 style="font-size:20px;margin-bottom:8px">What this page will include</h2>
+          <ul class="checklist" id="art-list"></ul>
+        </div>
+        <div class="head-actions" id="art-actions"></div>
+      </div>
+      <div class="side-stack">
+        <div class="card"><h3 style="margin-bottom:6px">Related</h3><div id="art-related"></div></div>
+        <div class="card"><h3>Discuss This Topic</h3><p class="muted small" style="margin:6px 0 12px">Ask a question or share your experience with peers.</p><a class="btn btn-secondary btn-sm" href="#community/ask" id="art-discuss">Ask the Community</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -832,24 +892,41 @@ button{cursor:pointer}
 <footer class="footer">
   <div class="wrap">
     <div class="fcols">
-      <div class="fcol"><h4>Company</h4><a href="#home">About Octopart</a><a href="#home">Careers</a><a href="#home">FAQ</a></div>
-      <div class="fcol"><h4>Design &amp; Tools</h4><a href="#bom">BOM Tool</a><a href="#home">API</a></div>
-      <div class="fcol"><h4>Browse</h4><a href="#home">Electronic Parts by Category</a><a href="#home">Manufacturers</a><a href="#home">Distributors</a><a href="#industries">Industries <i class="new">New</i></a><a href="#roles">Roles <i class="new">New</i></a></div>
-      <div class="fcol"><h4>Community</h4><a href="#learn">The Pulse</a><a href="#home">Newsletter</a><a href="#learn">Learn <i class="new">New</i></a><a href="#market">Market Index <i class="new">New</i></a><a href="#community">Community <i class="new">New</i></a></div>
-      <div class="fcol"><h4>Business</h4><a href="#home">Partner Solutions</a><a href="#home">Company Tools</a></div>
-      <div class="fcol">
+      <div class="fcol"><h4>Company</h4><a class="ext" target="_blank" rel="noopener" href="https://octopart.com/about">About Octopart</a><a class="ext" target="_blank" rel="noopener" href="https://careers.altium.com/">Careers</a><a class="ext" target="_blank" rel="noopener" href="https://octopart.com/faq">FAQ</a></div>
+      <div class="fcol"><h4>Design &amp; Tools</h4><a href="#bom">BOM Tool</a><a class="ext" target="_blank" rel="noopener" href="https://nexar.com/api">API</a></div>
+      <div class="fcol"><h4>Browse</h4><a class="ext" target="_blank" rel="noopener" href="https://octopart.com/electronic-parts">Electronic Parts by Category</a><a class="ext" target="_blank" rel="noopener" href="https://octopart.com/manufacturers">Manufacturers</a><a class="ext" target="_blank" rel="noopener" href="https://octopart.com/distributors">Distributors</a><a href="#industries">Industries <i class="new">New</i></a><a href="#roles">Roles <i class="new">New</i></a></div>
+      <div class="fcol"><h4>Community</h4><a class="ext" target="_blank" rel="noopener" href="https://octopart.com/pulse">The Pulse</a><a class="ext" target="_blank" rel="noopener" href="https://octopart.com/newsletter">Newsletter</a><a href="#learn">Learn <i class="new">New</i></a><a href="#market">Market Index <i class="new">New</i></a><a href="#community">Community <i class="new">New</i></a></div>
+      <div class="fcol"><h4>Business</h4><a class="ext" target="_blank" rel="noopener" href="https://octopart.com/partner-solutions">Partner Solutions</a><a class="ext" target="_blank" rel="noopener" href="https://octopart.com/companytools">Company Tools</a></div>
+      <div class="fcol sub-form">
         <h4>Newsletter</h4>
         <p class="muted" style="margin-bottom:10px">Receive news and updates from Octopart and our trusted partners.</p>
-        <div class="form-row"><label class="sr-only" for="f-email">Email</label><input class="input" id="f-email" type="email" placeholder="Email"><button class="btn btn-primary" type="button">Subscribe</button></div>
-        <label class="consent"><input type="checkbox"><span>I agree to receive emails from Octopart and accept the <a href="#home">Privacy Policy</a>.</span></label>
+        <div class="form-row"><label class="sr-only" for="f-email">Email</label><input class="input" id="f-email" type="email" placeholder="Email"><button class="btn btn-primary" type="button" data-sub="Octopart newsletter">Subscribe</button></div>
+        <label class="consent"><input type="checkbox"><span>I agree to receive emails from Octopart and accept the <a class="ext" target="_blank" rel="noopener" href="https://www.altium.com/privacy-policy">Privacy Policy</a>.</span></label>
+        <p class="sub-msg" role="status"></p>
       </div>
+    </div>
+    <div class="sitemap" id="sitemap">
+      <h4 style="font-size:14px">Concept Site Map</h4>
+      <p class="small muted">Every page in this working model. Links marked ↗ open the live octopart.com.</p>
+      <div class="sitemap-grid" id="sitemap-grid"></div>
     </div>
     <div class="fbottom">
       <span>Copyright © 2026 Octopart</span>
-      <a href="#home">Terms &amp; Conditions</a><a href="#home">Privacy Policy</a><a href="#home">Cookie Policy</a><a href="#home">Your Privacy Choices</a><a href="#home">Altium Legal</a><a href="#market-method">Editorial Policy <i class="new">New</i></a>
+      <a class="ext" target="_blank" rel="noopener" href="https://octopart.com/terms">Terms &amp; Conditions</a><a class="ext" target="_blank" rel="noopener" href="https://www.altium.com/privacy-policy">Privacy Policy</a><a class="ext" target="_blank" rel="noopener" href="https://octopart.com/cookies">Cookie Policy</a><a class="ext" target="_blank" rel="noopener" href="https://www.altium.com/">Altium</a><a class="ext" target="_blank" rel="noopener" href="https://www.altium.com/legal-notice">Legal</a><a href="#market-method">Editorial Policy <i class="new">New</i></a>
+      <span class="social" style="margin-left:auto"><a class="ext" target="_blank" rel="noopener" href="https://www.linkedin.com/company/octopart-inc-/">LinkedIn</a><a class="ext" target="_blank" rel="noopener" href="https://www.facebook.com/octopart">Facebook</a><a class="ext" target="_blank" rel="noopener" href="https://www.x.com/octopart">X</a><a class="ext" target="_blank" rel="noopener" href="https://www.instagram.com/octopart/">Instagram</a></span>
     </div>
   </div>
 </footer>
+
+<dialog class="modal" id="signin" aria-labelledby="signin-h">
+  <form method="dialog" class="modal-body">
+    <h2 id="signin-h" style="font-size:20px">Sign In to Octopart</h2>
+    <p>In this concept, an Octopart account unlocks watchlists and lifecycle alerts, Academy progress and certificates, a personalized feed, and posting in the Community.</p>
+    <p class="small muted">Accounts already exist on octopart.com today. This working model doesn’t collect any sign-in details.</p>
+    <div class="head-actions"><a class="btn btn-primary ext" target="_blank" rel="noopener" href="https://octopart.com/">Continue to octopart.com</a><button class="btn btn-secondary" value="close">Close</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -863,8 +940,10 @@ var P={
  tdown:'<polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/>',
  minus:'<line x1="5" y1="12" x2="19" y2="12"/>',
  check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+ tick:'<polyline points="20 6 9 17 4 12"/>',
  msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
  eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+ bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
  book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
  award:'<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
@@ -887,7 +966,6 @@ var P={
  wifi:'<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>',
  grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
  link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
- eyeoff:'<circle cx="12" cy="12" r="3"/>',
  thermo:'<path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>',
  sun:'<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>',
  scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>',
@@ -896,6 +974,10 @@ var P={
 function I(n,c){return '<svg class="ico '+(c||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(P[n]||'')+'</svg>';}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function $(id){return document.getElementById(id);}
+function slug(s){return String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80);}
+var OCTO="https://octopart.com";
+function osearch(q){return OCTO+"/search?q="+encodeURIComponent(q);}
+function ext(href,label,cls){return '<a class="'+(cls?cls+' ':'')+'ext" href="'+esc(href)+'" target="_blank" rel="noopener">'+label+'</a>';}
 var TREND={up:["tup","Rising"],down:["tdown","Easing"],flat:["minus","Stable"]};
 var PRICE={up:["tup","Up"],down:["tdown","Down"],flat:["minus","Flat"]};
 function trend(t,map){var m=(map||TREND)[t];return '<span class="trend '+t+'">'+I(m[0])+m[1]+'</span>';}
@@ -905,7 +987,9 @@ function spark(t,seed,w,h){w=w||120;h=h||28;var s=series(t,seed),mn=Math.min.app
  var pts=s.map(function(v,i){return (i*(w/11)).toFixed(1)+","+(h/2-((v-mid)/rng)*(h-6)).toFixed(1);}).join(" ");
  var col=t==="up"?"#d52717":t==="down"?"#2e654d":"#666";
  return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
-function ago(h){return h<24?h+"h ago":Math.round(h/24)+"d ago";}
+function ago(h){return h===0?"just now":h<24?h+"h ago":Math.round(h/24)+"d ago";}
+var toastTimer;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
 
 /* ---------- Real content from octopart.com ---------- */
 var TRENDING=[
@@ -947,67 +1031,69 @@ var POSTS={
  p19:{s:"datacenter",t:"DDR5 allocation: are you committing to long-term agreements?",b:"Main SKU is on allocation. How far out are you committing?",f:"Commodity Manager · OEM",tags:["DDR5","Allocation"],v:37,a:13,h:15,acc:false,w:"@mem_buyer_mae",wf:"Commodity Manager",ans:"We signed a two-quarter agreement for the main SKU and kept spot buys for the rest. Monthly Market Index checks help us decide when to extend."},
  p20:{s:"iot",t:"Cheaper alternates for a popular buck converter: any regrets?",b:"Cost-down exercise on a battery product.",f:"Verified Engineer · Consumer",tags:["Power","Cost-Down"],v:20,a:9,h:40,acc:false,w:"@battery_bo",wf:"Verified Engineer",ans:"One: the cheaper part had worse light-load efficiency, which cut battery life. Check the efficiency curve at your sleep current."},
  p21:{s:"procurement",t:"Reporting PPV when contract prices aren’t in Octopart: what works?",b:"Finance wants purchase price variance against market. How do you report it?",f:"Materials Planner · OEM",tags:["PPV","Reporting"],v:23,a:6,h:26,acc:false,w:"@planner_priya",wf:"Materials Planner",ans:"We export the BOM Tool costing as a market benchmark and compare it with contract prices in our ERP. PPV is reported against contract, with market price as context."},
- p22:{s:"design",t:"Checking a footprint before ordering boards: what’s on your list?",b:"Second board spin this year because of a footprint. Share your checklist.",f:"PCB Design Engineer · OEM",tags:["Footprints","CAD Models"],v:34,a:14,h:11,acc:true,w:"@layout_lee",wf:"PCB Design Engineer",ans:"Compare the CAD model with the datasheet’s recommended land pattern, check pin 1 and the paste layer, and print it 1:1 to test-fit the real part."}
+ p22:{s:"design",t:"Checking a footprint before ordering boards: what’s on your list?",b:"Second board spin this year because of a footprint. Share your checklist.",f:"PCB Design Engineer · OEM",tags:["Footprints","CAD Models"],v:34,a:14,h:11,acc:true,w:"@layout_lee",wf:"PCB Design Engineer",ans:"Compare the CAD model with the datasheet’s recommended land pattern, check pin 1 and the paste layer, and print it 1:1 to test-fit the real part."},
+ p23:{s:"quality",t:"Which incoming inspection steps catch the most counterfeits?",b:"Building an inspection plan for open-market buys. What actually finds fakes?",f:"Quality Engineer · EMS",tags:["Counterfeit","Inspection"],v:30,a:12,h:18,acc:true,w:"@q200_reviewer",wf:"Quality Engineer",ans:"X-ray and decapsulation of a sample catch the most for us, plus checking date codes and lot traceability against the paperwork. Visual inspection alone misses good fakes."}
 };
-var VOTED={};
+var VOTED={},JOINED={},userPosts=0;
 
 var IND=[
- {id:"automotive",name:"Automotive & EV",icon:"truck",lens:"AEC-Q · PPAP · IATF 16949",intro:"Find AEC-Q-qualified parts, understand the standards behind them and see where the automotive market is heading — in one place.",
-  chips:["AEC-Q100 · ICs","AEC-Q101 · Discretes","AEC-Q200 · Passives","Grade 0 · −40 to 150 °C","Grade 1 · −40 to 125 °C"],
-  std:[["AEC-Q100","Stress-test qualification for integrated circuits, with temperature grades 0 to 4.","Find ICs"],["AEC-Q101","Qualification for discrete semiconductors such as transistors and diodes.","Find Discretes"],["AEC-Q200","Stress qualification for passives: capacitors, resistors, inductors and more.","Find Passives"],["PPAP","Production Part Approval Process: 18 elements and a Part Submission Warrant.","Checklist"],["IATF 16949","The automotive quality management standard, applied alongside ISO 9001.","Supplier Questions"]],
+ {id:"automotive",name:"Automotive & EV",icon:"truck",lens:"AEC-Q · PPAP · IATF 16949",intro:"Find AEC-Q-qualified parts, understand the standards behind them and see where the automotive market is heading, all in one place.",
+  chips:["AEC-Q100 · ICs","AEC-Q101 · Discretes","AEC-Q200 · Passives","AEC-Q100 Grade 0 · −40 to 150 °C","AEC-Q100 Grade 1 · −40 to 125 °C"],
+  std:[["AEC-Q100","Stress-test qualification for integrated circuits, with temperature grades 0 to 4.","Find ICs"],["AEC-Q101","Qualification for discrete semiconductors such as transistors and diodes.","Find Discretes"],["AEC-Q200","Stress qualification for passives: capacitors, resistors, inductors and more.","Find Passives"],["PPAP","Production Part Approval Process: 18 elements and a Part Submission Warrant.",""],["IATF 16949","The automotive quality management standard, applied alongside ISO 9001.",""]],
   pulse:[["Microcontrollers","up"],["AEC-Q200 MLCCs","up"],["SiC Power MOSFETs","down"],["CAN & LIN Transceivers","flat"],["Automotive Memory","up"]],
   content:[["design","Guide","Grade 0 or Grade 1? Picking an MCU for Under-Hood ECUs","Octopedia · 8 min read"],["component","Guide","Managing PCNs and Last-Time Buys on Long Vehicle Programs","Octopedia · 10 min read"],["quality","Explainer","How to Read an AEC-Q100 Qualification Report","Octopedia · 7 min read"],["buyer","Playbook","Sourcing AEC-Q Parts When Authorized Stock Runs Out","Playbook · 9 min read"],["design","Article","Zonal Architectures: What Changes for Component Selection","Editorial · 6 min read"],["quality","Explainer","The 18 PPAP Elements on One Page","Octopedia · 5 min read"]],
   posts:["p1","p13","p6"]},
  {id:"aerodef",name:"Aerospace & Defense",icon:"send",lens:"QML · MIL-STD-883 · ITAR/EAR",intro:"Navigate QML and MIL-spec parts, export controls and obsolescence management for long-life defense programs.",
-  chips:["QML Class Q","QML Class V","MIL-STD-883 screened","EAR99","−55 to 125 °C"],
-  std:[["MIL-PRF-38535","The performance spec behind the Qualified Manufacturers List (QML) for microcircuits.","Find QML Parts"],["MIL-STD-883","Test methods and procedures for microelectronics, from screening to radiation testing.","Read the Guide"],["ITAR & EAR","US export controls: ITAR covers defense articles on the USML; the EAR covers dual-use items by ECCN.","Check a Part"],["DMSMS","Diminishing Manufacturing Sources and Material Shortages: managing obsolescence (DoD SD-22).","Build a Watchlist"],["AS5553 & AS6081","Counterfeit-avoidance standards for integrators (AS5553) and independent distributors (AS6081).","Read the Guide"]],
+  chips:["QML Class Q","QML Class V","MIL-STD-883 · Screened","EAR99","Military temp · −55 to 125 °C"],
+  std:[["MIL-PRF-38535","The performance spec behind the Qualified Manufacturers List (QML) for microcircuits.","Find QML Parts"],["MIL-STD-883","Test methods and procedures for microelectronics, from screening to radiation testing.","Find Screened Parts"],["ITAR & EAR","US export controls: ITAR covers defense articles on the USML; the EAR covers dual-use items by ECCN.",""],["DMSMS","Diminishing Manufacturing Sources and Material Shortages: managing obsolescence (DoD SD-22).",""],["AS5553 & AS6081","Counterfeit-avoidance standards for integrators (AS5553) and independent distributors (AS6081).",""]],
   pulse:[["Programmable Logic","up"],["QML Microcircuits","up"],["Mil-Spec Connectors","flat"],["Power MOSFETs","down"],["Precision Analog","flat"]],
   content:[["design","Guide","Selecting QML Class Q vs Class V Parts","Octopedia · 7 min read"],["component","Guide","Building a DMSMS Watchlist with Inventory History","Guide · 8 min read"],["quality","Explainer","Screening to MIL-STD-883: What the Test Methods Cover","Octopedia · 9 min read"],["buyer","Playbook","Export-Controlled Parts: Reading ECCN and EAR99 on a Part Page","Playbook · 6 min read"]],
   posts:["p4","p14"]},
  {id:"space",name:"Space",icon:"globe",lens:"ESCC · NASA EEE · Rad-hard",intro:"Radiation-hardened and space-qualified parts, the screening standards behind them and the agencies’ preferred-parts lists.",
   chips:["Rad-hard","QML Class V","ESCC qualified","Hermetic"],
-  std:[["ESCC & EPPL","European Space Components Coordination specifications and the European Preferred Parts List.","Find ESCC Parts"],["NASA EEE-INST-002","NASA’s EEE part selection, screening and derating guidelines, moving to NASA-STD-8739.11.","Read the Guide"],["QML Class V","The space-level class of MIL-PRF-38535 qualified microcircuits.","Find Class V Parts"],["Radiation Testing","Total ionizing dose and single-event effects: how parts are tested and what ratings mean.","Read the Guide"]],
+  std:[["ESCC & EPPL","European Space Components Coordination specifications and the European Preferred Parts List.","Find ESCC Parts"],["NASA EEE-INST-002","NASA’s EEE part selection, screening and derating guidelines, moving to NASA-STD-8739.11.",""],["QML Class V","The space-level class of MIL-PRF-38535 qualified microcircuits.","Find Class V Parts"],["Radiation Testing","Total ionizing dose and single-event effects: how parts are tested and what ratings mean.","Find Rad-Hard Parts"]],
   pulse:[["Rad-Hard FPGAs","up"],["Rad-Tolerant MCUs","up"],["Space-Grade Power","flat"],["Hermetic Passives","flat"]],
   content:[["design","Guide","Rad-Hard vs Rad-Tolerant: Choosing Parts for LEO Missions","Octopedia · 8 min read"],["component","Guide","Planning Long-Lead Buys for Space Programs","Guide · 7 min read"],["quality","Explainer","Derating Guidelines for Space EEE Parts","Octopedia · 6 min read"],["buyer","Playbook","Sourcing Space-Grade Parts: Lead Times and Lot Traceability","Playbook · 8 min read"]],
   posts:["p12","p15"]},
  {id:"medical",name:"Medical",icon:"activity",lens:"ISO 13485 · IEC 60601",intro:"Components for medical devices: quality-system expectations, safety standards and supply continuity for long product lives.",
   chips:["Long lifecycle","Medical-grade isolation","RoHS compliant","REACH compliant"],
-  std:[["ISO 13485","The quality management standard for medical device makers, including supplier controls.","Read the Guide"],["IEC 60601","The safety and essential-performance series for medical electrical equipment.","Read the Guide"],["Product Longevity","Manufacturer programs that commit to supplying parts for 10 to 15 years or more.","Find Long-Life Parts"],["RoHS & REACH","Substance restrictions and declarations your parts need for EU markets.","Check Compliance"]],
+  std:[["ISO 13485","The quality management standard for medical device makers, including supplier controls.",""],["IEC 60601","The safety and essential-performance series for medical electrical equipment.","Find Medical-Grade Parts"],["Product Longevity","Manufacturer programs that commit to supplying parts for 10 to 15 years or more.","Find Long-Life Parts"],["RoHS & REACH","Substance restrictions and declarations your parts need for EU markets.",""]],
   pulse:[["Isolation ICs","up"],["Low-Power MCUs","flat"],["Precision Sensors","flat"],["Medical Connectors","down"]],
   content:[["design","Guide","Designing for IEC 60601 Isolation: Picking Isolators and Supplies","Octopedia · 9 min read"],["component","Guide","Locking Down a 15-Year Supply Plan with Longevity Programs","Guide · 7 min read"],["quality","Explainer","Supplier Controls under ISO 13485: What to Ask Distributors","Octopedia · 6 min read"],["buyer","Playbook","Change Notices in Regulated Products: Handling a PCN","Playbook · 6 min read"]],
   posts:["p8","p16"]},
- {id:"industrial",name:"Industrial",icon:"tool",lens:"Longevity · Extended temperature",intro:"Long-life, extended-temperature parts for automation, controls and factory equipment — and the programs that keep them available.",
-  chips:["10+ year longevity","−40 to 105 °C","Industrial Ethernet","DIN-rail power"],
-  std:[["Longevity Programs","NXP commits to at least 10 years of supply, 15 for some markets; ST offers 10 to 20 years on selected families.","Find Long-Life Parts"],["Extended Temperature","What −40 to 85 °C and −40 to 105 °C ratings mean for derating and lifetime.","Read the Guide"],["PCN & EOL Notices","How to read change and end-of-life notices and plan a last-time buy.","Read the Guide"],["RoHS & REACH","Substance restrictions and declarations for EU markets.","Check Compliance"]],
+ {id:"industrial",name:"Industrial",icon:"tool",lens:"Longevity · Extended temperature",intro:"Long-life, extended-temperature parts for automation, controls and factory equipment, and the programs that keep them available.",
+  chips:["Longevity program","Extended temp · −40 to 105 °C","Industrial Ethernet","DIN-rail power"],
+  std:[["Longevity Programs","NXP commits to at least 10 years of supply, 15 for some markets; ST offers 10 to 20 years on selected families.","Find Long-Life Parts"],["Extended Temperature","What −40 to 85 °C and −40 to 105 °C ratings mean for derating and lifetime.","Find Extended-Temp Parts"],["PCN & EOL Notices","How to read change and end-of-life notices and plan a last-time buy.",""],["RoHS & REACH","Substance restrictions and declarations for EU markets.",""]],
   pulse:[["Industrial MCUs","up"],["Relays","down"],["Terminal Blocks","flat"],["Power Supplies","flat"]],
   content:[["design","Guide","Picking MCUs with a Long Longevity Commitment","Octopedia · 6 min read"],["component","Guide","Tracking EOL Notices across Five Product Lines","Guide · 8 min read"],["quality","Checklist","Re-Qualifying a Relay Alternate after a PCN","Download · PDF"],["buyer","Playbook","Planning Last-Time Buys for Long-Life Equipment","Playbook · 10 min read"]],
   posts:["p17","p5"]},
  {id:"energy",name:"Energy & Power",icon:"zap",lens:"SiC · GaN · High voltage",intro:"Wide-bandgap power devices, high-voltage design and the parts behind inverters, chargers and storage.",
-  chips:["SiC MOSFETs","GaN FETs","1200 V","Isolated gate drivers"],
-  std:[["SiC vs GaN","Where each wide-bandgap technology fits by voltage, switching frequency and cost.","Read the Guide"],["Isolated Gate Drivers","Choosing isolation rating, CMTI and drive strength for fast-switching stages.","Find Drivers"],["Thermal Derating","Reading safe operating area and junction-temperature limits.","Read the Guide"],["Creepage & Clearance","Spacing basics for high-voltage boards.","Read the Guide"]],
+  chips:["SiC MOSFETs","GaN FETs","1200 V MOSFETs","Isolated gate drivers"],
+  std:[["SiC vs GaN","Where each wide-bandgap technology fits by voltage, switching frequency and cost.","Find SiC Parts"],["Isolated Gate Drivers","Choosing isolation rating, CMTI and drive strength for fast-switching stages.","Find Drivers"],["Thermal Derating","Reading safe operating area and junction-temperature limits.",""],["Creepage & Clearance","Spacing basics for high-voltage boards.",""]],
   pulse:[["SiC MOSFETs","down"],["GaN FETs","flat"],["Gate Drivers","flat"],["Film Capacitors","up"]],
   content:[["design","Guide","SiC or GaN? Choosing Power Devices for Onboard Chargers","Octopedia · 9 min read"],["component","Guide","Second-Sourcing SiC MOSFETs without Surprises","Guide · 7 min read"],["quality","Explainer","Gate Threshold Drift: What to Test on a New Power Device","Octopedia · 6 min read"],["buyer","Playbook","Buying Film Capacitors When Lead Times Stretch","Playbook · 5 min read"]],
   posts:["p11","p18"]},
- {id:"datacenter",name:"Data Center & AI",icon:"server",lens:"Memory · Power · High-speed I/O",intro:"Memory, power and high-speed interconnect for AI servers and networking — where allocation and lead times move fastest.",
-  chips:["DDR5","High-current power stages","PCIe 5.0","Hot-swap controllers"],
-  std:[["Memory Allocation","Planning buys when DRAM lead times stretch; Avnet’s Q3 2026 Trendliner put them above 26 weeks.","See the Index"],["Power Stages","Multiphase controllers and smart power stages for high-current rails.","Find Parts"],["High-Speed Interconnect","Connectors, retimers and redrivers for PCIe and high-speed Ethernet.","Read the Guide"],["Thermal Design","Fans, heatsinks and sensors for dense racks.","Read the Guide"]],
+ {id:"datacenter",name:"Data Center & AI",icon:"server",lens:"Memory · Power · High-speed I/O",intro:"Memory, power and high-speed interconnect for AI servers and networking, where allocation and lead times move fastest.",
+  chips:["DDR5","Power stages","PCIe 5.0 retimers","Hot-swap controllers"],
+  std:[["Memory Allocation","Planning buys when DRAM lead times stretch; Avnet’s Q3 2026 Trendliner put them above 26 weeks.","See the Index"],["Power Stages","Multiphase controllers and smart power stages for high-current rails.","Find Power Stages"],["High-Speed Interconnect","Connectors, retimers and redrivers for PCIe and high-speed Ethernet.","Find Retimers"],["Thermal Design","Fans, heatsinks and sensors for dense racks.",""]],
   pulse:[["DRAM","up"],["NAND Flash","up"],["Power Stages","flat"],["High-Speed Connectors","up"]],
   content:[["design","Guide","Retimer or Redriver? Sizing PCIe 5.0 Channels","Octopedia · 8 min read"],["component","Guide","Qualifying a Second DDR5 Source","Guide · 7 min read"],["quality","Explainer","Hot-Swap Controllers: What to Verify","Octopedia · 5 min read"],["buyer","Playbook","Memory Buying under Allocation","Playbook · 9 min read"]],
   posts:["p19","p7"]},
  {id:"iot",name:"IoT & Consumer",icon:"wifi",lens:"Modules · Low power · Cost-down",intro:"Pre-certified wireless modules, low-power parts and cost-down alternates for fast product cycles.",
-  chips:["Pre-certified modules","BLE","Wi-Fi 6","Low-power MCUs"],
-  std:[["Pre-Certified Modules","How modular approval can cut FCC and CE radio testing for your end product.","Find Modules"],["Cost-Down Alternates","Finding cheaper equivalents without adding new risk.","Read the Guide"],["Battery Life","Picking regulators and MCUs for low sleep current.","Read the Guide"],["Open-Market Risk","When to buy from non-authorized sources, and how to check them.","Read the Guide"]],
+  chips:["Pre-certified modules","BLE modules","Wi-Fi 6 modules","Low-power MCUs"],
+  std:[["Pre-Certified Modules","How modular approval can cut FCC and CE radio testing for your end product.","Find Modules"],["Cost-Down Alternates","Finding cheaper equivalents without adding new risk.",""],["Battery Life","Picking regulators and MCUs for low sleep current.","Find Low-Iq Regulators"],["Open-Market Risk","When to buy from non-authorized sources, and how to check them.",""]],
   pulse:[["Wireless Modules","flat"],["Low-Power MCUs","down"],["LDO Regulators","flat"],["MLCCs","flat"]],
   content:[["design","Guide","Module or Chip-Down? The BLE Decision at 50k Units","Octopedia · 8 min read"],["component","Guide","Building an Alternate List for a Consumer BOM","Guide · 6 min read"],["quality","Explainer","Incoming Inspection for Open-Market Parts","Octopedia · 7 min read"],["buyer","Playbook","Cost-Down Sourcing without Counterfeit Risk","Playbook · 8 min read"]],
   posts:["p10","p20"]}
 ];
 var IND_ROLES=[["all","All Roles"],["design","Design Engineer"],["component","Component Engineer"],["quality","Quality & Compliance"],["buyer","Buyer"]];
+var STD_Q={"AEC-Q100":"AEC-Q100","AEC-Q101":"AEC-Q101","AEC-Q200":"AEC-Q200","MIL-PRF-38535":"QML","MIL-STD-883":"MIL-STD-883","ESCC & EPPL":"ESCC","QML Class V":"QML Class V","Radiation Testing":"rad hard","IEC 60601":"medical grade","Product Longevity":"longevity","Longevity Programs":"longevity","Extended Temperature":"extended temperature","SiC vs GaN":"SiC MOSFET","Isolated Gate Drivers":"isolated gate driver","Power Stages":"smart power stage","High-Speed Interconnect":"PCIe retimer","Pre-Certified Modules":"BLE module","Battery Life":"low Iq LDO"};
 
 var RG={
- engineering:{label:"Engineering",eyebrow:"Role Hub · Engineering",title:"Design with Confidence",tag:"Selection guides, design-for-supply checks and peer reviews for the engineers who choose, qualify and protect the parts on every BOM.",
-  ctas:[["Search Parts","#home","primary"],["Get Your BOM Reviewed","#community","secondary"]],
+ engineering:{label:"Engineering",space:"design",eyebrow:"Role Hub · Engineering",title:"Design with Confidence",tag:"Selection guides, design-for-supply checks and peer reviews for the engineers who choose, qualify and protect the parts on every BOM.",
+  ctas:[["Search Parts on Octopart",OCTO+"/","primary",true],["Get Your BOM Reviewed","#community/ask/bom","secondary"]],
   roles:[{id:"architect",label:"System Architect",plural:"System Architects",items:[["Guide","Platform Choices That Survive a Shortage: MCU Families with Pin-Compatible Options"],["Market Index","Which Categories Are Tightening This Quarter"],["Webinar","Design for Supply: Architecture Decisions That Cut Risk"]]},
-   {id:"pcb",label:"PCB Design Engineer",plural:"PCB Design Engineers",items:[["Guide","Checking a Footprint Before You Order Boards"],["Tool","CAD Models: Symbols, Footprints and 3D Models for Every Part"],["Community","BOM review: body control module, any single-source risks?"]]},
+   {id:"pcb",label:"PCB Design Engineer",plural:"PCB Design Engineers",items:[["Guide","Checking a Footprint Before You Order Boards"],["Tool","CAD Models: Symbols, Footprints and 3D Models for Every Part"],["Community","BOM review: body control module, 212 lines"]]},
    {id:"component",label:"Component Engineer",plural:"Component Engineers",items:[["Guide","Reading a PCN: What Changed and What to Re-Qualify"],["Checklist","Qualifying an Alternate: Form, Fit and Function"],["Tool","Inventory History: Spotting Parts That Keep Hitting Zero"]]},
    {id:"quality",label:"Quality Engineer",plural:"Quality Engineers",items:[["Guide","Counterfeit Avoidance: What AS5553 Asks of Integrators"],["Explainer","How to Read a Qualification Report"],["Community","Which incoming inspection steps catch the most counterfeits?"]]},
    {id:"compliance",label:"Compliance Engineer",plural:"Compliance Engineers",items:[["Explainer","RoHS and REACH: What a Part-Level Declaration Shows"],["Guide","Export Controls: ECCN, EAR99 and ITAR on a Part Page"],["Webinar","Octopart Edge: REACH and RoHS"]]}],
@@ -1018,13 +1104,13 @@ var RG={
   rows:[["Sample MCU · LQFP-64","Active","5","OK","green"],["Sample CAN Transceiver · SOIC-8","Active","1","Single source","red"],["Sample LDO · SOT-23-5","NRND","4","Not for new designs","yellow"],["Sample MLCC · 0402 X7R","Active","9","OK","green"]],
   spaceH:"Design Space",posts:["p22","p3","p5"],
   pathH:"The Design-for-Supply Path",path:[["Sourceability Basics","Distributor breadth, stock signals and reading a part page."],["Lifecycle and Obsolescence","Active, NRND and EOL, and what each means for a design."],["Alternates and Second Sources","Finding and qualifying drop-in and functional alternates."],["Compliance at Selection","RoHS, REACH and export controls before you commit."]]},
- procurement:{label:"Procurement & Supply Chain",eyebrow:"Role Hub · Procurement & Supply Chain",title:"Source with Confidence",tag:"Market intelligence, sourcing playbooks and peer advice for the people who get every part on the BOM bought — on time and on budget.",
+ procurement:{label:"Procurement & Supply Chain",space:"procurement",eyebrow:"Role Hub · Procurement & Supply Chain",title:"Source with Confidence",tag:"Market intelligence, sourcing playbooks and peer advice for the people who get every part on the BOM bought, on time and on budget.",
   ctas:[["Upload a BOM","#bom","primary"],["Get the Market Index","#market","secondary"]],
   roles:[{id:"buyer",label:"Buyer",plural:"Buyers",items:[["Market Index","December Index: What Moved in Memory and Passives"],["Playbook","Vetting a Non-Authorized Source in Five Checks"],["Community","How are you handling DDR4 allocation this quarter?"]]},
    {id:"commodity",label:"Commodity Manager",plural:"Commodity Managers",items:[["Report","Category Outlook: MLCCs, [Quarter]"],["Guide","Building a Dual-Source Strategy for Single-Source Parts"],["AMA","Ask a Market Analyst Anything, [Date]"]]},
    {id:"planner",label:"Materials Planner",plural:"Materials Planners",items:[["Guide","Turning Lead-Time Trends into Safety Stock Targets"],["Tool","Lead-Time Buffer Calculator"],["Community","Reporting PPV when contract prices aren’t in Octopart"]]},
    {id:"estimator",label:"EMS Estimator",plural:"EMS Estimators",items:[["Playbook","Quoting a BOM: Price Breaks, MOQ and Packaging"],["Tool","BOM Tool: Price a Full Build across Distributors"],["Guide","Tape & Reel or Cut Tape? Costing the Difference"]]},
-   {id:"leader",label:"Supply Chain Leader",plural:"Supply Chain Leaders",items:[["Report","State of Component Sourcing, [Year]"],["Briefing","Tariffs and Landed Cost: What to Watch"],["Webinar","Quarterly Market Outlook, [Date]"]]}],
+   {id:"leader",label:"Supply Chain Leader",plural:"Supply Chain Leaders",items:[["Report","State of Component Sourcing, [Year]"],["Briefing","Tariffs and Landed Cost: What to Watch"],["Webinar","Quarterly Market Outlook with [Analyst Name]"]]}],
   guidesH:"Sourcing Playbooks",guidesP:"Step-by-step guidance for the calls buyers make every day, written with working buyers and reviewed by our editors.",
   guides:[["Playbook","Authorized vs Non-Authorized: When to Go to the Open Market","10 min read"],["Guide","Counterfeit Avoidance for Buyers: AS6081 and AS5553 Explained","8 min read"],["Playbook","After the EOL Notice: Planning a Last-Time Buy","12 min read"],["Explainer","Tape & Reel, Cut Tape or Tube? Ordering the Right Packaging","5 min read"]],
   panelH:"Your Watchlist",panelP:"Stock, lifecycle and price alerts on the parts you buy most.",
@@ -1047,7 +1133,7 @@ var LEARN=[
  ["Webinar","Octopart Edge: REACH and RoHS","On demand"],
  ["Course","Design-for-Supply Path · Module 1: Sourceability Basics","Academy · Self-paced"],
  ["Octopedia","PPAP Levels 1 to 5, Explained","Automotive & EV · 5 min read"]];
-var LTYPE={Guide:"book",Octopedia:"file",Webinar:"play",Course:"award",Podcast:"mic",Report:"chart"};
+var LTYPE={Guide:"book",Octopedia:"file",Webinar:"play",Course:"award",Podcast:"mic",Report:"chart",Playbook:"book",Explainer:"file",Article:"book",Checklist:"check",Tool:"tool",Briefing:"file"};
 var TERMS=[
  ["AEC-Q100","Automotive Electronics Council stress-test qualification for integrated circuits. Grades 0 to 4 set the ambient temperature range, up to −40 to 150 °C for Grade 0."],
  ["Allocation","When demand outstrips supply, manufacturers ration output across customers, so lead times stretch and orders may be part-filled."],
@@ -1070,7 +1156,7 @@ var PATHS=[
  ["Design-for-Supply Path","Design engineers",["Sourceability Basics","Lifecycle and Obsolescence","Alternates and Second Sources","Compliance at Selection"],"Octopart Design-for-Supply Certificate"],
  ["Obsolescence Management Path","Component engineers",["Lifecycle Status and PCNs","Building a Watchlist","Alternates and Qualification","Last-Time Buy Sizing"],"Octopart Obsolescence Certificate"],
  ["Compliance Essentials Path","Compliance and quality engineers",["RoHS and REACH","Export Controls: ITAR and EAR","Counterfeit Standards: AS5553 and AS6081","Industry Qualifications: AEC-Q and QML"],"Octopart Compliance Certificate"]];
-var WEBINARS=[["Octopart Edge: Counterfeit Parts","On demand","play"],["Octopart Edge: REACH and RoHS","On demand","play"],["Octopart Edge: Cutting BOM Cost","On demand","play"],["Quarterly Market Outlook with [Analyst Name]","Live · [Date]","cal"]];
+var WEBINARS=[["Octopart Edge: Counterfeit Parts","On demand · The Pulse","play",OCTO+"/pulse/webinars"],["Octopart Edge: REACH and RoHS","On demand · The Pulse","play",OCTO+"/pulse/webinars"],["Octopart Edge: Cutting BOM Cost","On demand · The Pulse","play",OCTO+"/pulse/webinars"],["Quarterly Market Outlook with [Analyst Name]","Live · [Date]","cal",""]];
 var PODS=[["CTRL+LISTEN: [Guest Name] on EV Power Electronics","Episode · [__] min"],["CTRL+LISTEN: [Guest Name] on Building a Resilient Supply Chain","Episode · [__] min"],["CTRL+LISTEN: [Guest Name] on Designing for Obsolescence","Episode · [__] min"]];
 
 var MKT=[
@@ -1082,29 +1168,67 @@ var WATCH={};
 
 var SPACES=[["Spaces",[["all","All Spaces"]]],["Industries",[["automotive","Automotive & EV"],["aerodef","Aerospace & Defense"],["space","Space"],["medical","Medical"],["industrial","Industrial"],["energy","Energy & Power"],["datacenter","Data Center & AI"],["iot","IoT & Consumer"]]],["Roles & Topics",[["design","Design"],["components","Components & Obsolescence"],["quality","Quality & Compliance"],["procurement","Procurement"]]],["Formats",[["bom","BOM Reviews"],["ama","AMAs"]]]];
 var SPACE_NAME={};SPACES.forEach(function(g){g[1].forEach(function(s){SPACE_NAME[s[0]]=s[1];});});
-var AMAS=[["Ask a Market Analyst Anything","[Analyst Name], [Firm] · [Date]"],["Automotive Power Design","[FAE Name], [Manufacturer] · [Date]"],["Counterfeit Avoidance in Practice","[Quality Lead], [Company] · [Date]"]];
+var AMAS=[["Ask a Market Analyst Anything","[Analyst Name], [Firm] · [Date]","ama"],["Automotive Power Design","[FAE Name], [Manufacturer] · [Date]","automotive"],["Counterfeit Avoidance in Practice","[Quality Lead], [Company] · [Date]","quality"]];
 var CONTRIB=[["@thermal_hal","Verified Engineer","1,240"],["@q200_reviewer","Quality Engineer","980"],["@sourcing_bea","Verified Buyer","815"],["@eol_watch","Component Engineer","760"]];
 
 var HEALTH=[
- ["1","MCU, 32-bit, LQFP-64","1","Active","Low stock at 2 of 5 preferred distributors","Low stock","yellow","Set Stock Notification","#bom"],
- ["2","DDR4 8 Gb, FBGA-96","2","Active","Category lead time rising in the Market Index","Long lead time","yellow","See Market Index","#market"],
- ["3","LDO regulator 3.3 V, SOT-23-5","3","NRND","In stock at 4 distributors","NRND","red","Find Alternates","#learn"],
+ ["1","MCU, 32-bit, LQFP-64","1","Active","Low stock at 2 of 5 preferred distributors","Low stock","yellow","notify",""],
+ ["2","DDR4 8 Gb, FBGA-96","2","Active","Category lead time rising in the Market Index","Long lead time","yellow","market","Lead time"],
+ ["3","LDO regulator 3.3 V, SOT-23-5","3","NRND","In stock at 4 distributors","NRND","red","alternates","NRND"],
  ["4","MLCC 10 µF 25 V X7R, 0805","24","Active","In stock at 9 distributors","OK","green","",""],
- ["5","CAN transceiver, SOIC-8","1","Active","In stock at 1 distributor","Single source","red","Ask the Community","#community"],
+ ["5","CAN transceiver, SOIC-8","1","Active","In stock at 1 distributor","Single source","red","community",""],
  ["6","Resistor 10 kΩ 1%, 0402","40","Active","In stock at 11 distributors","OK","green","",""],
  ["7","Buck converter 3 A, SOT-23-6","1","Active","In stock at 6 distributors","OK","green","",""],
  ["8","Header 2×10, 2.54 mm","2","Active","In stock at 8 distributors","OK","green","",""]];
+var NOTIFY={};
+
+/* ---------- Article registry: every guide, webinar, course and tool gets a page ---------- */
+var ART={},ART_ORDER=[];
+function reg(type,title,meta,ctx){var id=slug(title);if(!ART[id]){ART[id]={id:id,type:type,title:title,meta:meta||"",ctx:ctx||{label:"Learn",href:"#learn"}};ART_ORDER.push(id);}return "#article/"+id;}
+function art(title){return "#article/"+slug(title);}
+function postByTitle(t){var k=Object.keys(POSTS).filter(function(k){return POSTS[k].t.indexOf(t)===0;})[0];return k;}
+function itemHref(type,title){
+ if(type==="Community"){var k=postByTitle(title);return k?"#community/post/"+k:"#community";}
+ if(type==="AMA")return "#community/s/ama";
+ if(type==="Market Index"||/Market Index/.test(title))return "#market";
+ return art(title);
+}
+function registerAll(){
+ IND.forEach(function(d){var ctx={label:d.name+" hub",href:"#industries/"+d.id,space:d.id};
+  d.std.forEach(function(s){reg("Octopedia",s[0]+" Explained","Standards Navigator · "+d.name,{label:ctx.label,href:ctx.href,space:d.id,q:STD_Q[s[0]]});});
+  d.content.forEach(function(c){reg(c[1],c[2],c[3],ctx);});});
+ Object.keys(RG).forEach(function(k){var g=RG[k],ctx={label:g.label+" hub",href:"#roles/"+k,space:g.space};
+  g.guides.forEach(function(x){reg(x[0],x[1],x[2],ctx);});
+  g.roles.forEach(function(r){r.items.forEach(function(it){if(["Community","AMA","Market Index"].indexOf(it[0])<0)reg(it[0],it[1],"For "+r.plural,{label:g.label+" hub",href:"#roles/"+k+"/"+r.id,space:g.space});});});
+  reg("Course",g.pathH,"Octopart Academy · 4 modules · Self-paced",ctx);});
+ LEARN.forEach(function(l){if(l[0]!=="Report")reg(l[0],l[1],l[2],{label:"Learn",href:"#learn"});});
+ PATHS.forEach(function(p){reg("Course",p[0],"Octopart Academy · For "+p[1].toLowerCase(),{label:"Learn",href:"#learn"});});
+ reg("Webinar","Quarterly Market Outlook with [Analyst Name]","Live · [Date]",{label:"Market Index",href:"#market",space:"ama"});
+ reg("Guide","Getting Started with the BOM Tool","BOM Tool · 5 min read",{label:"BOM Tool",href:"#bom",space:"bom"});
+ reg("Explainer","Single-Source Risk: Why One Distributor Isn’t Enough","BOM Health Check · 4 min read",{label:"BOM Tool",href:"#bom",space:"bom"});
+ reg("Guide","Reading Stock Signals with Inventory History","BOM Health Check · 5 min read",{label:"BOM Tool",href:"#bom",space:"bom"});
+}
+var INCLUDE={
+ read:["A plain-English summary at the top, written so AI answer engines quote it accurately","Step-by-step guidance with worked examples from real programs","Every part mentioned linked to live pricing, stock, datasheets and CAD models on Octopart","Cited standards and sources, with a last-reviewed date and named reviewer","The related Community discussion, so readers can ask follow-up questions"],
+ checklist:["A one-page checklist to download as PDF","Why each step matters, with links to the relevant Octopedia entries","Parts and alternates linked to live data on Octopart"],
+ webinar:["Registration, then the recording and slides on demand","Speaker biographies and the session agenda","Questions from the live Q&A, answered in writing afterwards","Related guides and parts"],
+ podcast:["The episode audio and a full transcript","Show notes with links to the parts, guides and reports mentioned","Related episodes and Community threads"],
+ course:["Short self-paced lessons, each with a quiz","Progress saved to your Octopart account","A shareable certificate when you finish the path","Links to the guides and tools used in each lesson"],
+ tool:["An interactive calculator that runs in the browser","Inputs pre-filled from the part or BOM you are viewing","Results you can save to a BOM or share with your team"],
+ report:["Charts and data tables you can download","The methodology and data sources","Analyst commentary on what changed and why","An alert when the next edition is published"]
+};
+function kind(type){return {Webinar:"webinar",Podcast:"podcast",Course:"course",Tool:"tool",Checklist:"checklist",Report:"report"}[type]||"read";}
 
 /* ---------- Shared renderers ---------- */
 function threadHTML(id,compact){
  var p=POSTS[id];if(!p)return "";var on=!!VOTED[id];var v=p.v+(on?1:0);
  var tags=p.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("");
- return '<article class="thread"><div class="vote"><button type="button" aria-label="Upvote" aria-pressed="'+on+'" data-vote="'+id+'">'+I("up")+'</button><span>'+v+'</span></div>'+
-  '<div class="thread-body"><a class="thread-title" href="#community">'+esc(p.t)+'</a>'+
+ return '<article class="thread'+(p.mine?' mine':'')+'" data-post-id="'+id+'"><div class="vote"><button type="button" aria-label="Upvote" aria-pressed="'+on+'" data-vote="'+id+'">'+I("up")+'</button><span>'+v+'</span></div>'+
+  '<div class="thread-body"><a class="thread-title" href="#community/post/'+id+'">'+esc(p.t)+'</a>'+
   (compact?'':'<p class="small muted">'+esc(p.b)+'</p>')+
   '<div class="tags"><span class="tag tag-blue">'+esc(p.f)+'</span>'+tags+(p.acc?'<span class="tag tag-green">'+I("check")+'Accepted answer</span>':'')+
-  '<span class="small muted">'+I("msg")+' '+p.a+' answers · '+ago(p.h)+(compact?'':' · '+esc(SPACE_NAME[p.s]||""))+'</span></div>'+
-  (compact?'':'<div><button class="text-btn" type="button" data-ans="'+id+'" aria-expanded="false">Show top answer</button><div class="answer" id="ans-'+id+'" hidden><div class="who">'+esc(p.w)+' <span class="tag tag-blue">'+esc(p.wf)+'</span></div>'+esc(p.ans)+'</div></div>')+
+  '<span class="small muted">'+p.a+' answers · '+ago(p.h)+(compact?'':' · <a href="#community/s/'+p.s+'">'+esc(SPACE_NAME[p.s]||"")+'</a>')+'</span></div>'+
+  (compact?'':'<div><button class="text-btn" type="button" data-ans="'+id+'" aria-expanded="false">'+(p.mine?"Show note":"Show top answer")+'</button><div class="answer" hidden><div class="who">'+esc(p.w)+(p.wf?' <span class="tag tag-blue">'+esc(p.wf)+'</span>':'')+'</div>'+esc(p.ans)+'</div></div>')+
   '</div></article>';
 }
 function cardLink(href,tag,title,meta,icon){
@@ -1114,17 +1238,17 @@ function pulseRows(rows){return rows.map(function(r,i){return '<div class="pulse
 
 /* ---------- Home ---------- */
 function renderHome(){
- var roleChips=[["engineering","pcb","PCB Design Engineer"],["engineering","architect","System Architect"],["engineering","component","Component Engineer"],["engineering","quality","Quality Engineer"],["engineering","compliance","Compliance Engineer"],["procurement","buyer","Buyer"],["procurement","leader","Supply Chain Leader"]];
+ var roleChips=[["engineering","pcb","PCB Design Engineer"],["engineering","architect","System Architect"],["engineering","component","Component Engineer"],["engineering","quality","Quality Engineer"],["engineering","compliance","Compliance Engineer"],["procurement","buyer","Buyer"],["procurement","commodity","Commodity Manager"],["procurement","leader","Supply Chain Leader"]];
  $("home-roles").innerHTML='<span class="lbl">New · Start from your role:</span>'+roleChips.map(function(r){return '<a class="chip" href="#roles/'+r[0]+'/'+r[1]+'">'+esc(r[2])+'</a>';}).join("");
- $("trending").innerHTML=TRENDING.map(function(t){return '<a class="card card-link part-card" href="#home"><span class="mpn">'+esc(t[0])+'</span><span class="desc">'+esc(t[1])+'</span><span class="mfr">'+esc(t[2])+'</span></a>';}).join("");
+ $("trending").innerHTML=TRENDING.map(function(t){return '<a class="card card-link part-card" href="'+osearch(t[0])+'" target="_blank" rel="noopener"><span class="mpn">'+esc(t[0])+'</span><span class="desc">'+esc(t[1])+'</span><span class="mfr">'+esc(t[2])+'</span></a>';}).join("");
  $("home-industries").innerHTML=IND.map(function(d){return '<a class="card card-link ind-tile" href="#industries/'+d.id+'"><span class="cat-ico">'+I(d.icon,"ico-lg")+'</span><span class="card-title">'+esc(d.name)+'</span><span class="lens">'+esc(d.lens)+'</span></a>';}).join("");
- $("categories").innerHTML=CATS.map(function(c){return '<a class="card card-link cat-tile" href="#home" style="flex-direction:row"><span class="cat-ico">'+I(c[1],"ico-lg")+'</span><span style="font-weight:500;color:var(--slate-900)">'+esc(c[0])+'</span></a>';}).join("");
+ $("categories").innerHTML=CATS.map(function(c){return '<a class="card card-link cat-tile" href="'+OCTO+'/electronic-parts" target="_blank" rel="noopener" style="flex-direction:row"><span class="cat-ico">'+I(c[1],"ico-lg")+'</span><span style="font-weight:500;color:var(--slate-900)">'+esc(c[0])+'</span></a>';}).join("");
  $("home-pulse").innerHTML=pulseRows(MKT.slice(0,5).map(function(m){return [m[0],m[2]];}));
- var top=Object.keys(POSTS).filter(function(k){return POSTS[k].s!=="ama";}).sort(function(a,b){return POSTS[b].v-POSTS[a].v;}).slice(0,3);
+ var top=Object.keys(POSTS).filter(function(k){return POSTS[k].s!=="ama"&&!POSTS[k].mine;}).sort(function(a,b){return POSTS[b].v-POSTS[a].v;}).slice(0,3);
  $("home-threads").innerHTML=top.map(function(k){return threadHTML(k,true);}).join("");
- $("distributors").innerHTML=DISTS.map(function(d){return '<a href="#home">'+esc(d)+'</a>';}).join("");
- $("manufacturers").innerHTML=MFRS.map(function(d){return '<a href="#home">'+esc(d)+'</a>';}).join("");
- var pulse=PULSE.map(function(p){return '<a class="card card-link pulse-card" href="#learn"><span class="thumb">'+I(p[2],"ico-lg")+'</span><span class="card-title">'+esc(p[0])+'</span><span class="meta">'+esc(p[1])+'</span></a>';}).join("");
+ $("distributors").innerHTML=DISTS.map(function(d){return '<a href="'+OCTO+'/distributors" target="_blank" rel="noopener">'+esc(d)+'</a>';}).join("");
+ $("manufacturers").innerHTML=MFRS.map(function(d){return '<a href="'+osearch(d)+'" target="_blank" rel="noopener">'+esc(d)+'</a>';}).join("");
+ var pulse=PULSE.map(function(p){return '<a class="card card-link pulse-card" href="'+OCTO+'/pulse" target="_blank" rel="noopener"><span class="thumb">'+I(p[2],"ico-lg")+'</span><span class="card-title">'+esc(p[0])+'</span><span class="meta">'+esc(p[1])+' · The Pulse ↗</span></a>';}).join("");
  $("pulse-home").innerHTML=pulse;$("pulse-learn").innerHTML=pulse;
 }
 
@@ -1134,15 +1258,19 @@ function renderIndustry(){
  var d=IND.filter(function(x){return x.id===indState.id;})[0]||IND[0];
  $("ind-crumb").textContent=d.name;$("ind-title").textContent=d.name+" Electronics";$("ind-intro").textContent=d.intro;
  $("indq").placeholder="Search "+d.name+" parts, MPNs or topics";
- $("ind-chips").innerHTML=d.chips.map(function(c){return '<button type="button" class="chip">'+esc(c)+'</button>';}).join("");
+ $("ind-chips").innerHTML=d.chips.map(function(c){return '<a class="chip ext" href="'+osearch(c.split(" · ")[0])+'" target="_blank" rel="noopener">'+esc(c)+'</a>';}).join("");
  $("ind-pulse").innerHTML=pulseRows(d.pulse);
  $("ind-tabs").innerHTML=IND.map(function(x){return '<a class="chip'+(x.id===d.id?' on':'')+'" href="#industries/'+x.id+'"'+(x.id===d.id?' aria-current="page"':'')+'>'+I(x.icon)+esc(x.name)+'</a>';}).join("");
- $("ind-standards").innerHTML=d.std.map(function(s){return '<article class="card std-card"><span class="cat-ico" style="width:36px;height:36px">'+I("shield")+'</span><h3 class="code">'+esc(s[0])+'</h3><p class="small">'+esc(s[1])+'</p><div class="links small"><a href="#learn">Read the Guide</a>'+(s[2]!=="Read the Guide"?'<a href="#home">'+esc(s[2])+'</a>':'')+'</div></article>';}).join("");
+ $("ind-standards").innerHTML=d.std.map(function(s){var second="";
+   if(s[2]==="See the Index")second='<a href="#market">See the Index</a>';else if(s[2])second=ext(osearch(STD_Q[s[0]]||s[0]),esc(s[2]));
+   return '<article class="card std-card"><span class="cat-ico" style="width:36px;height:36px">'+I("shield")+'</span><h3 class="code">'+esc(s[0])+'</h3><p class="small">'+esc(s[1])+'</p><div class="links small"><a href="'+art(s[0]+" Explained")+'">Read the Guide</a>'+second+'</div></article>';}).join("");
  $("ind-roles").innerHTML=IND_ROLES.map(function(r){return '<button type="button" class="chip" data-indrole="'+r[0]+'" aria-pressed="'+(r[0]===indState.role)+'">'+esc(r[1])+'</button>';}).join("");
  var items=d.content.filter(function(c){return indState.role==="all"||c[0]===indState.role;});
- $("ind-content").innerHTML=items.length?items.map(function(c){var rl=IND_ROLES.filter(function(r){return r[0]===c[0];})[0][1];return '<a class="card card-link" href="#learn"><span class="tags"><span class="tag tag-blue">'+esc(c[1])+'</span><span class="tag">'+esc(rl)+'</span></span><span class="card-title">'+esc(c[2])+'</span><span class="meta">'+esc(c[3])+'</span></a>';}).join(""):'<p class="muted">More content for this role is coming soon.</p>';
+ $("ind-content").innerHTML=items.map(function(c){var rl=IND_ROLES.filter(function(r){return r[0]===c[0];})[0][1];return '<a class="card card-link" href="'+art(c[2])+'"><span class="tags"><span class="tag tag-blue">'+esc(c[1])+'</span><span class="tag">'+esc(rl)+'</span></span><span class="card-title">'+esc(c[2])+'</span><span class="meta">'+esc(c[3])+'</span></a>';}).join("");
  $("ind-space-h").textContent=d.name+" Space";
- $("ind-threads").innerHTML=d.posts.map(function(k){return threadHTML(k,false);}).join("");
+ $("ind-ask").setAttribute("href","#community/ask/"+d.id);
+ var jb=$("ind-join");jb.setAttribute("data-join",d.id);jb.innerHTML=JOINED[d.id]?I("tick")+"Joined":"Join the Space";
+ $("ind-threads").innerHTML=d.posts.map(function(k){return threadHTML(k,false);}).join("")+'<div class="thread"><a class="link-arrow" href="#community/s/'+d.id+'">See all posts in '+esc(d.name)+I("arrow")+'</a></div>';
  $("ind-brief-h").textContent="Get the "+d.name+" Brief";
 }
 
@@ -1152,34 +1280,38 @@ function renderRoles(){
  var g=RG[roleState.group];var r=g.roles.filter(function(x){return x.id===roleState.role;})[0]||g.roles[0];roleState.role=r.id;
  $("role-groups").innerHTML=Object.keys(RG).map(function(k){return '<a class="chip'+(k===roleState.group?' on':'')+'" href="#roles/'+k+'">'+I(k==="engineering"?"cpu":"users")+esc(RG[k].label)+'</a>';}).join("");
  $("role-crumb").textContent=g.label;$("role-eyebrow").textContent=g.eyebrow;$("role-title").textContent=g.title;$("role-tagline").textContent=g.tag;
- $("role-chips").innerHTML=g.roles.map(function(x){return '<a class="chip'+(x.id===r.id?' on':'')+'" href="#roles/'+roleState.group+'/'+x.id+'" aria-current="'+(x.id===r.id?'true':'false')+'">'+esc(x.label)+'</a>';}).join("");
- $("role-ctas").innerHTML=g.ctas.map(function(c){return '<a class="btn btn-'+c[2]+'" href="'+c[1]+'">'+esc(c[0])+'</a>';}).join("");
+ $("role-chips").innerHTML=g.roles.map(function(x){return '<a class="chip'+(x.id===r.id?' on':'')+'" href="#roles/'+roleState.group+'/'+x.id+'"'+(x.id===r.id?' aria-current="true"':'')+'>'+esc(x.label)+'</a>';}).join("");
+ $("role-ctas").innerHTML=g.ctas.map(function(c){return c[3]?'<a class="btn btn-'+c[2]+' ext" href="'+c[1]+'" target="_blank" rel="noopener">'+esc(c[0])+'</a>':'<a class="btn btn-'+c[2]+'" href="'+c[1]+'">'+esc(c[0])+'</a>';}).join("");
  $("role-week-h").textContent="This Week for "+r.plural;
- $("role-week").innerHTML=r.items.map(function(it){return '<a href="'+(it[0]==="Community"||it[0]==="AMA"?"#community":it[0]==="Market Index"?"#market":"#learn")+'" style="display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--slate-250);text-decoration:none"><span class="eyebrow" style="font-size:11px">'+esc(it[0])+'</span><span style="font-weight:600;color:var(--slate-900)">'+esc(it[1])+'</span></a>';}).join("");
+ $("role-week").innerHTML=r.items.map(function(it){return '<a href="'+itemHref(it[0],it[1])+'" style="display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--slate-250);text-decoration:none"><span class="eyebrow" style="font-size:11px">'+esc(it[0])+'</span><span style="font-weight:600;color:var(--slate-900)">'+esc(it[1])+'</span></a>';}).join("");
  $("role-guides-h").textContent=g.guidesH;$("role-guides-p").textContent=g.guidesP;
- $("role-guides").innerHTML=g.guides.map(function(x){return cardLink("#learn",x[0],x[1],x[2]);}).join("");
+ $("role-guides").innerHTML=g.guides.map(function(x){return cardLink(art(x[1]),x[0],x[1],x[2],LTYPE[x[0]]);}).join("");
  $("role-panel-h").textContent=g.panelH;$("role-panel-p").textContent=g.panelP;
  $("role-panel").innerHTML='<table class="tbl"><thead><tr>'+g.cols.map(function(c){return '<th scope="col">'+esc(c)+'</th>';}).join("")+'</tr></thead><tbody>'+g.rows.map(function(row){
    var lc=row[1]==="NRND"?'<span class="tag tag-yellow">NRND</span>':'<span class="tag tag-green">Active</span>';
-   var c3=row[2];var t3=/^Down/.test(c3)?trend("up").replace("Rising",esc(c3)):/^Up/.test(c3)?trend("down").replace("Easing",esc(c3)):esc(c3);
+   var c3=row[2];var t3=/^Down/.test(c3)?'<span class="trend up">'+I("tdown")+esc(c3)+'</span>':/^Up/.test(c3)?'<span class="trend down">'+I("tup")+esc(c3)+'</span>':esc(c3);
    return '<tr><td><b class="mono" style="font-size:13px">'+esc(row[0])+'</b></td><td>'+lc+'</td><td>'+t3+'</td><td><span class="tag '+TONE[row[4]]+'">'+esc(row[3])+'</span></td></tr>';}).join("")+'</tbody></table>';
- $("role-space-h").textContent=g.spaceH;
+ $("role-space-h").textContent=g.spaceH;$("role-space-link").setAttribute("href","#community/s/"+g.space);
  $("role-threads").innerHTML=g.posts.map(function(k){return threadHTML(k,true);}).join("");
- $("role-path-h").textContent=g.pathH;
+ $("role-path-h").textContent=g.pathH;$("role-path-btn").setAttribute("href",art(g.pathH));
  $("role-path").innerHTML=g.path.map(function(m,i){return '<div class="card step"><span class="step-num">'+(i+1)+'</span><h3>'+esc(m[0])+'</h3><p class="small muted">'+esc(m[1])+'</p></div>';}).join("");
 }
 
 /* ---------- Learn ---------- */
-var learnType="All",termIdx=0;
+var learnType="All",learnQuery="",termIdx=0;
 function renderLearn(){
  var types=["All","Guide","Octopedia","Course","Webinar","Podcast","Report"];
  $("learn-filters").innerHTML=types.map(function(t){return '<button type="button" class="chip" data-ltype="'+t+'" aria-pressed="'+(t===learnType)+'">'+(t==="All"?"All Formats":t==="Octopedia"?"Octopedia":t+"s")+'</button>';}).join("");
- $("learn-grid").innerHTML=LEARN.filter(function(l){return learnType==="All"||l[0]===learnType;}).map(function(l){return cardLink(l[0]==="Report"?"#market":"#learn",l[0],l[1],l[2],LTYPE[l[0]]);}).join("");
+ var q=learnQuery.toLowerCase();
+ var pool=LEARN.concat(ART_ORDER.map(function(id){var a=ART[id];return [a.type,a.title,a.meta];}).filter(function(x){return !LEARN.some(function(l){return l[1]===x[1];});}));
+ var list=(q?pool:LEARN).filter(function(l){return (learnType==="All"||l[0]===learnType||(learnType==="Guide"&&/Playbook|Explainer|Article|Checklist/.test(l[0])))&&(!q||(l[0]+" "+l[1]+" "+l[2]).toLowerCase().indexOf(q)>=0);});
+ $("learn-count").innerHTML=q?(list.length+' result'+(list.length===1?'':'s')+' for “'+esc(learnQuery)+'” · <button class="text-btn" type="button" data-clearlearn="1">Clear search</button>'):"Filter by format.";
+ $("learn-grid").innerHTML=list.length?list.map(function(l){return cardLink(l[0]==="Report"?"#market":art(l[1]),l[0],l[1],l[2],LTYPE[l[0]]);}).join(""):'<p class="muted">Nothing in Learn matches yet. '+ext(osearch(learnQuery),"Search parts on Octopart instead")+'</p>';
  $("terms").innerHTML=TERMS.map(function(t,i){return '<button type="button" class="chip" data-term="'+i+'" aria-pressed="'+(i===termIdx)+'">'+esc(t[0])+'</button>';}).join("");
- var t=TERMS[termIdx];$("term-def").innerHTML='<b>'+esc(t[0])+'</b><p style="margin-top:4px">'+esc(t[1])+'</p><a class="link-arrow small" href="#home" style="margin-top:8px">See related parts on Octopart'+I("arrow")+'</a>';
- $("paths").innerHTML=PATHS.map(function(p){return '<div class="card path-card"><span class="cat-ico">'+I("award","ico-lg")+'</span><h3>'+esc(p[0])+'</h3><p class="small muted">For '+esc(p[1].toLowerCase())+' · 4 modules · Self-paced</p><ul class="path-mods">'+p[2].map(function(m,i){return '<li><i>'+(i+1)+'</i>'+esc(m)+'</li>';}).join("")+'</ul><p class="small" style="margin-top:4px"><span class="tag tag-green">'+I("award")+esc(p[3])+'</span></p><a class="btn btn-secondary btn-sm" href="#learn" style="align-self:flex-start;margin-top:4px">Start the Path</a></div>';}).join("");
- $("webinars").innerHTML=WEBINARS.map(function(w){return '<div class="thread" style="align-items:center"><span class="cat-ico">'+I(w[2],"ico-lg")+'</span><div class="thread-body"><span class="thread-title">'+esc(w[0])+'</span><span class="small muted">'+esc(w[1])+'</span></div><a class="btn btn-secondary btn-sm" href="#learn">'+(w[2]==="cal"?"Register":"Watch")+'</a></div>';}).join("");
- $("podcasts").innerHTML=PODS.map(function(w){return '<div class="thread" style="align-items:center"><span class="cat-ico">'+I("mic","ico-lg")+'</span><div class="thread-body"><span class="thread-title">'+esc(w[0])+'</span><span class="small muted">'+esc(w[1])+'</span></div><a class="btn btn-secondary btn-sm" href="#learn">Listen</a></div>';}).join("");
+ var t=TERMS[termIdx];$("term-def").innerHTML='<b>'+esc(t[0])+'</b><p style="margin-top:4px">'+esc(t[1])+'</p><p style="margin-top:8px" class="small">'+ext(osearch(t[0].replace(/\s*\(.*\)/,"")),"See related parts on Octopart","link-arrow")+'</p>';
+ $("paths").innerHTML=PATHS.map(function(p){return '<div class="card path-card"><span class="cat-ico">'+I("award","ico-lg")+'</span><h3>'+esc(p[0])+'</h3><p class="small muted">For '+esc(p[1].toLowerCase())+' · 4 modules · Self-paced</p><ul class="path-mods">'+p[2].map(function(m,i){return '<li><i>'+(i+1)+'</i>'+esc(m)+'</li>';}).join("")+'</ul><p class="small" style="margin-top:4px"><span class="tag tag-green">'+I("award")+esc(p[3])+'</span></p><a class="btn btn-secondary btn-sm" href="'+art(p[0])+'" style="align-self:flex-start;margin-top:4px">Start the Path</a></div>';}).join("");
+ $("webinars").innerHTML=WEBINARS.map(function(w){var btn=w[3]?'<a class="btn btn-secondary btn-sm ext" href="'+w[3]+'" target="_blank" rel="noopener">Watch</a>':'<a class="btn btn-secondary btn-sm" href="'+art(w[0])+'">Register</a>';return '<div class="thread" style="align-items:center"><span class="cat-ico">'+I(w[2],"ico-lg")+'</span><div class="thread-body"><span class="thread-title">'+esc(w[0])+'</span><span class="small muted">'+esc(w[1])+'</span></div>'+btn+'</div>';}).join("");
+ $("podcasts").innerHTML=PODS.map(function(w){return '<div class="thread" style="align-items:center"><span class="cat-ico">'+I("mic","ico-lg")+'</span><div class="thread-body"><span class="thread-title">'+esc(w[0])+'</span><span class="small muted">'+esc(w[1])+'</span></div><a class="btn btn-secondary btn-sm ext" href="'+OCTO+'/pulse" target="_blank" rel="noopener">Listen</a></div>';}).join("");
 }
 
 /* ---------- Market Index ---------- */
@@ -1195,7 +1327,7 @@ function renderMarket(){
  var groups=["All","Semiconductors","Passives","Electromechanical"];
  $("mkt-filters").innerHTML=groups.map(function(g){return '<button type="button" class="chip" data-mgroup="'+g+'" aria-pressed="'+(g===mktGroup)+'">'+(g==="All"?"All Categories":g)+'</button>';}).join("");
  $("mkt-rows").innerHTML=MKT.map(function(m,i){return [m,i];}).filter(function(x){return mktGroup==="All"||x[0][1]===mktGroup;}).map(function(x){var m=x[0],i=x[1],on=!!WATCH[m[0]];
-  return '<tr><td><b style="color:var(--slate-900)">'+esc(m[0])+'</b></td><td class="muted">'+esc(m[1])+'</td><td>'+trend(m[2])+'</td><td><div class="depth"><div class="depth-bar"><i style="width:'+m[3]+'%"></i></div><span class="small muted">'+m[3]+'</span></div></td><td>'+trend(m[4],PRICE)+'</td><td>'+spark(m[2],i+3,140,30)+'</td><td><button type="button" class="watch-btn" data-watch="'+esc(m[0])+'" aria-pressed="'+on+'">'+I("eye")+(on?"Watching":"Watch")+'</button></td></tr>';}).join("");
+  return '<tr><td>'+ext(osearch(m[0]),'<b style="color:var(--slate-900)">'+esc(m[0])+'</b>')+'</td><td class="muted">'+esc(m[1])+'</td><td>'+trend(m[2])+'</td><td><div class="depth"><div class="depth-bar"><i style="width:'+m[3]+'%"></i></div><span class="small muted">'+m[3]+'</span></div></td><td>'+trend(m[4],PRICE)+'</td><td>'+spark(m[2],i+3,140,30)+'</td><td><button type="button" class="watch-btn" data-watch="'+esc(m[0])+'" aria-pressed="'+on+'">'+I(on?"bell":"eye")+(on?"Watching":"Watch")+'</button></td></tr>';}).join("");
 }
 
 /* ---------- Community ---------- */
@@ -1206,11 +1338,13 @@ function renderCommunity(){
  var sorts=[["hot","Hot"],["new","New"],["top","Top"],["open","Needs an Answer"]];
  $("sorts").innerHTML=sorts.map(function(s){return '<button type="button" class="chip" data-sort="'+s[0]+'" aria-pressed="'+(s[0]===comm.sort)+'">'+s[1]+'</button>';}).join("");
  $("feed-h").textContent=SPACE_NAME[comm.space]||"All Spaces";
+ var sel=$("compose-space");if(!sel.options.length){sel.innerHTML=SPACES.slice(1).map(function(g){return '<optgroup label="'+esc(g[0])+'">'+g[1].map(function(s){return '<option value="'+s[0]+'">'+esc(s[1])+'</option>';}).join("")+'</optgroup>';}).join("");}
+ if(comm.space!=="all")sel.value=comm.space;
  var ids=Object.keys(POSTS).filter(function(k){return comm.space==="all"||POSTS[k].s===comm.space;});
  if(comm.sort==="open")ids=ids.filter(function(k){return !POSTS[k].acc;});
- ids.sort(function(a,b){var A=POSTS[a],B=POSTS[b];if(comm.sort==="new")return A.h-B.h;if(comm.sort==="top")return (B.v+(VOTED[b]?1:0))-(A.v+(VOTED[a]?1:0));return (B.v/Math.pow(B.h+2,0.6))-(A.v/Math.pow(A.h+2,0.6));});
+ ids.sort(function(a,b){var A=POSTS[a],B=POSTS[b];if(!!B.mine!==!!A.mine)return B.mine?1:-1;if(comm.sort==="new")return A.h-B.h;if(comm.sort==="top")return (B.v+(VOTED[b]?1:0))-(A.v+(VOTED[a]?1:0));return (B.v/Math.pow(B.h+2,0.6))-(A.v/Math.pow(A.h+2,0.6));});
  $("feed").innerHTML=ids.length?ids.map(function(k){return threadHTML(k,false);}).join(""):'<p class="muted" style="padding:16px">No posts here yet. Be the first to ask.</p>';
- $("amas").innerHTML=AMAS.map(function(a){return '<div style="display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--slate-250)"><span class="cat-ico" style="width:32px;height:32px">'+I("cal")+'</span><div><b style="color:var(--slate-900)">'+esc(a[0])+'</b><p class="small muted">'+esc(a[1])+'</p></div></div>';}).join("")+'<a class="btn btn-secondary btn-sm" href="#community" style="margin-top:8px">Add a Question</a>';
+ $("amas").innerHTML=AMAS.map(function(a){return '<div style="display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--slate-250)"><span class="cat-ico" style="width:32px;height:32px">'+I("cal")+'</span><div><b style="color:var(--slate-900)">'+esc(a[0])+'</b><p class="small muted">'+esc(a[1])+'</p><a class="small" href="#community/ask/'+a[2]+'">Add a question</a></div></div>';}).join("");
  $("contributors").innerHTML=CONTRIB.map(function(c,i){return '<div class="contrib"><span class="avatar" aria-hidden="true">'+(i+1)+'</span><span class="nm">'+esc(c[0])+'<br><span class="small muted">'+esc(c[1])+'</span></span><span class="small muted">'+c[2]+' pts</span></div>';}).join("");
 }
 
@@ -1222,56 +1356,158 @@ function renderBom(){
  $("benefits").innerHTML=BENEFITS.map(function(b){return '<div class="card"><h3 style="margin-bottom:8px">'+esc(b[0])+'</h3><p class="muted">'+esc(b[1])+'</p></div>';}).join("");
  var risky=HEALTH.filter(function(h){return h[6]!=="green";}).length;
  var nrnd=HEALTH.filter(function(h){return h[5]==="NRND";}).length,single=HEALTH.filter(function(h){return h[5]==="Single source";}).length;
- $("health-sum").textContent=HEALTH.length+" lines · "+risky+" need attention: "+nrnd+" NRND, "+single+" single source, "+(risky-nrnd-single)+" supply warnings";
+ healthSummary=HEALTH.length+" lines · "+risky+" need attention: "+nrnd+" NRND, "+single+" single source, "+(risky-nrnd-single)+" supply warnings";
+ $("health-sum").textContent=(healthFile?"Your file stays in your browser and isn’t uploaded; showing a sample analysis. ":"")+healthSummary;
  $("health-rows").innerHTML=HEALTH.map(function(h){var lc=h[3]==="NRND"?'<span class="tag tag-yellow">NRND</span>':'<span class="tag tag-green">Active</span>';
-  return '<tr><td class="muted">'+h[0]+'</td><td><b style="color:var(--slate-900)">'+esc(h[1])+'</b></td><td>'+h[2]+'</td><td>'+lc+'</td><td class="small">'+esc(h[4])+'</td><td><span class="tag '+TONE[h[6]]+'">'+(h[6]==="green"?I("check"):I("alert"))+esc(h[5])+'</span></td><td class="small">'+(h[7]?'<a href="'+h[8]+'">'+esc(h[7])+'</a> · <a href="#learn">Learn why</a>':'<span class="muted">No action</span>')+'</td></tr>';}).join("");
+  var act="",why="";
+  if(h[7]==="notify")act='<button type="button" class="watch-btn" data-notify="'+h[0]+'" aria-pressed="'+!!NOTIFY[h[0]]+'">'+I("bell")+(NOTIFY[h[0]]?"Notification On":"Set Stock Notification")+'</button>';
+  if(h[7]==="market")act='<a href="#market">See Market Index</a>';
+  if(h[7]==="alternates")act=ext(osearch("LDO 3.3V SOT-23-5"),"Find Alternates");
+  if(h[7]==="community")act='<a href="#community/ask/bom">Ask the Community</a>';
+  if(h[5]==="Low stock")why='<a href="'+art("Reading Stock Signals with Inventory History")+'">Learn why</a>';
+  else if(h[5]==="Single source")why='<a href="'+art("Single-Source Risk: Why One Distributor Isn’t Enough")+'">Learn why</a>';
+  else if(h[8])why='<a href="#learn/term/'+encodeURIComponent(h[8])+'">Learn why</a>';
+  return '<tr><td class="muted">'+h[0]+'</td><td><b style="color:var(--slate-900)">'+esc(h[1])+'</b></td><td>'+h[2]+'</td><td>'+lc+'</td><td class="small">'+esc(h[4])+'</td><td><span class="tag '+TONE[h[6]]+'">'+(h[6]==="green"?I("check"):I("alert"))+esc(h[5])+'</span></td><td class="small">'+(act?act+(why?' · '+why:''):'<span class="muted">No action needed</span>')+'</td></tr>';}).join("");
+}
+var healthSummary="",healthFile="";
+function showHealth(name){var h=$("health");h.classList.add("show");
+ if(name){healthFile=name;$("health-eyebrow").textContent="BOM Health Check · Sample analysis";$("health-h").textContent="Your BOM: "+name;renderBom();}
+ setTimeout(function(){h.scrollIntoView({behavior:"smooth",block:"start"});},30);}
+
+/* ---------- Article page ---------- */
+function renderArticle(id){
+ var a=ART[id];if(!a)return false;var k=kind(a.type),c=a.ctx;
+ $("art-crumbs").innerHTML='<a href="#home">Home</a> / <a href="'+c.href+'">'+esc(c.label)+'</a> / '+esc(a.type);
+ $("art-eyebrow").textContent=a.type+" · Concept page";
+ $("art-title").textContent=a.title;
+ $("art-meta").textContent=a.meta;
+ var noun={read:"article",checklist:"checklist",webinar:"webinar",podcast:"podcast episode",course:"Academy course",tool:"tool",report:"report"}[k];
+ $("art-callout").innerHTML='<b style="color:var(--slate-900)">This is a placeholder page for a proposed '+esc(noun)+'.</b><p style="margin-top:6px">In the live site, Octopart’s marketing team would publish the full '+esc(noun)+' here, written by practitioners and reviewed by our editors, with every part it mentions linked to live pricing, stock and datasheets.</p>';
+ $("art-list").innerHTML=INCLUDE[k].map(function(x){return '<li>'+I("tick")+'<span>'+esc(x)+'</span></li>';}).join("");
+ var acts=[];
+ if(c.q)acts.push(ext(osearch(c.q),"Find "+esc(c.q)+" Parts on Octopart","btn btn-primary"));
+ if(k==="course")acts.push('<button class="btn btn-primary" type="button" data-signin="in">Start the Path</button>');
+ if(k==="webinar")acts.push('<button class="btn btn-primary" type="button" data-signin="up">Register</button>');
+ if(k==="tool")acts.push('<button class="btn btn-primary" type="button" data-toast="The interactive tool would open here in the live site.">Open the Tool</button>');
+ if(k==="checklist")acts.push('<button class="btn btn-primary" type="button" data-toast="The PDF checklist would download here in the live site.">Download PDF</button>');
+ acts.push('<a class="btn btn-secondary" href="'+c.href+'">Back to '+esc(c.label)+'</a>');
+ $("art-actions").innerHTML=acts.join("");
+ var rel=ART_ORDER.filter(function(x){return x!==id&&ART[x].ctx.label===c.label;}).slice(0,4);
+ if(rel.length<4)rel=rel.concat(ART_ORDER.filter(function(x){return x!==id&&rel.indexOf(x)<0&&ART[x].type===a.type;}).slice(0,4-rel.length));
+ $("art-related").innerHTML=rel.map(function(x){var r=ART[x];return '<a href="#article/'+x+'" style="display:block;padding:10px 0;border-top:1px solid var(--slate-250);text-decoration:none"><span class="eyebrow" style="font-size:11px">'+esc(r.type)+'</span><br><span style="font-weight:600;color:var(--slate-900)">'+esc(r.title)+'</span></a>';}).join("");
+ $("art-discuss").setAttribute("href","#community/ask"+(c.space?"/"+c.space:""));
+ return true;
+}
+
+/* ---------- Site map ---------- */
+function renderSitemap(){
+ function col(h,links){return '<div><h5>'+esc(h)+'</h5>'+links.map(function(l){return '<a href="'+l[1]+'">'+esc(l[0])+'</a>';}).join("")+'</div>';}
+ var roles=[];Object.keys(RG).forEach(function(k){RG[k].roles.forEach(function(r){roles.push([r.label,"#roles/"+k+"/"+r.id]);});});
+ $("sitemap-grid").innerHTML=
+  col("Sections",[["Home","#home"],["Industries","#industries"],["Roles","#roles"],["Learn","#learn"],["Market Index","#market"],["Community","#community"],["BOM Tool","#bom"]])+
+  col("Industry Hubs",IND.map(function(d){return [d.name,"#industries/"+d.id];}))+
+  col("Role Hubs",roles)+
+  col("Learn",[["Latest in Learn","#learn"],["Octopedia Glossary","#learn/octopedia"],["Academy Paths","#learn/academy"],["Webinars and Podcast","#learn/webinars-sec"],["Sample Guide Page",art("AEC-Q100 Explained")]])+
+  col("Community",[["All Spaces","#community"],["Ask a Question","#community/ask"],["BOM Reviews","#community/s/bom"],["AMAs","#community/s/ama"],["Community Guidelines","#community/guidelines"]])+
+  col("Market & BOM",[["Market Index Table","#market"],["Index Methodology","#market-method"],["BOM Tool","#bom"],["Sample BOM Health Check","#bom/sample"]]);
 }
 
 /* ---------- Router ---------- */
-var VIEWS={home:"Home",industries:"Industries",roles:"Roles",learn:"Learn",market:"Market Index",community:"Community",bom:"BOM Tool"};
+var VIEWS={home:"Home",industries:"Industries",roles:"Roles",learn:"Learn",market:"Market Index",community:"Community",bom:"BOM Tool",article:"Article"};
 var lastView=null;
+function focusComposer(){var c=$("compose");setTimeout(function(){c.scrollIntoView({behavior:"smooth",block:"center"});c.focus({preventScroll:true});},60);}
+function scrollToId(id){var el=$(id);if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"});},60);}
 function route(){
- var parts=(location.hash||"#home").slice(1).split("/");var v=parts[0]||"home";var anchor=null;
- if(v==="market-method"){v="market";anchor="market-method";}
+ var raw=(location.hash||"#home").slice(1);var parts=raw.split("/").map(function(p){try{return decodeURIComponent(p);}catch(e){return p;}});var v=parts[0]||"home";var after=null;
+ if(v==="sitemap"){scrollToId("sitemap");return;}
+ if(v==="market-method"){v="market";after=function(){scrollToId("market-method");};}
  if(!VIEWS[v])v="home";
- if(v==="industries"&&parts[1]&&IND.some(function(x){return x.id===parts[1];})){if(indState.id!==parts[1])indState.role="all";indState.id=parts[1];renderIndustry();}
- if(v==="roles"){if(parts[1]&&RG[parts[1]]){if(roleState.group!==parts[1]){roleState.group=parts[1];roleState.role=RG[parts[1]].roles[0].id;}}if(parts[2])roleState.role=parts[2];renderRoles();}
- if(v==="community")renderCommunity();
+ if(v==="industries"){if(parts[1]&&IND.some(function(x){return x.id===parts[1];})){if(indState.id!==parts[1])indState.role="all";indState.id=parts[1];}renderIndustry();}
+ if(v==="roles"){if(parts[1]&&RG[parts[1]]){if(roleState.group!==parts[1]){roleState.group=parts[1];roleState.role=RG[parts[1]].roles[0].id;}if(parts[2])roleState.role=parts[2];}renderRoles();}
+ if(v==="learn"){if(parts[1]==="term"&&parts[2]){var ti=TERMS.map(function(t){return t[0];}).indexOf(parts[2]);if(ti>=0)termIdx=ti;renderLearn();after=function(){scrollToId("octopedia");};}else if(parts[1]&&$(parts[1])){after=function(){scrollToId(parts[1]);};}}
+ if(v==="community"){
+  if(parts[1]==="ask"){comm.space=parts[2]&&SPACE_NAME[parts[2]]?parts[2]:comm.space;after=focusComposer;}
+  else if(parts[1]==="s"&&SPACE_NAME[parts[2]]){comm.space=parts[2];}
+  else if(parts[1]==="post"&&POSTS[parts[2]]){comm.space="all";after=function(){var el=document.querySelector('#feed [data-post-id="'+parts[2]+'"]');if(el){el.classList.add("flash");var b=el.querySelector("[data-ans]");if(b&&b.getAttribute("aria-expanded")==="false")b.click();setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"center"});},60);setTimeout(function(){el.classList.remove("flash");},2400);}};}
+  else if(parts[1]==="guidelines"){after=function(){scrollToId("community-guidelines");};}
+  renderCommunity();}
+ if(v==="bom"&&parts[1]==="sample"){after=function(){showHealth();};}
+ if(v==="article"&&!renderArticle(parts[1]))v="home";
  Object.keys(VIEWS).forEach(function(k){$("view-"+k).classList.toggle("active",k===v);});
- document.querySelectorAll(".subnav [data-nav]").forEach(function(a){var on=a.getAttribute("data-nav")===v;a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+ document.querySelectorAll(".subnav [data-nav]").forEach(function(a){var on=a.getAttribute("data-nav")===v||(v==="article"&&a.getAttribute("data-nav")==="learn");a.classList.toggle("active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
  $("navbar").classList.toggle("home-mode",v==="home");
- document.title=(v==="home"?"Electronic Components Search Engine":VIEWS[v])+" | Octopart (Concept)";
- if(anchor){var el=$(anchor);if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth"});},30);}
- else if(v!==lastView)window.scrollTo(0,0);
+ document.title=(v==="home"?"Electronic Components Search Engine":v==="article"?ART[parts[1]].title:VIEWS[v])+" | Octopart (Concept)";
+ if(v!==lastView||v==="article")window.scrollTo(0,0);
+ if(after)after();
  lastView=v;closeMenus();
+}
+
+/* ---------- Downloads (CSV, generated in the browser) ---------- */
+function downloadCSV(name,rows){
+ var csv=rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");
+ var blob=new Blob(["﻿"+csv],{type:"text/csv;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);toast("Downloaded "+name+" (sample data)");
 }
 
 /* ---------- Events ---------- */
 function closeMenus(){document.querySelectorAll(".dropdown.open").forEach(function(d){d.classList.remove("open");d.querySelector(".menu-btn").setAttribute("aria-expanded","false");});}
+function openSignin(mode){var d=$("signin");$("signin-h").textContent=mode==="up"?"Sign Up for Octopart":"Sign In to Octopart";if(d.showModal){if(!d.open)d.showModal();}else{toast("Accounts live on octopart.com today.");}}
 document.addEventListener("click",function(e){
- var t=e.target.closest("button,a");
  var dd=e.target.closest("[data-dd]");
  if(dd){var box=$(dd.getAttribute("data-dd"));var open=!box.classList.contains("open");closeMenus();if(open){box.classList.add("open");dd.setAttribute("aria-expanded","true");}return;}
  if(!e.target.closest(".dd-panel"))closeMenus();
- if(!t)return;
+ var t=e.target.closest("button,a");if(!t)return;
+ if(t.hasAttribute("data-signin")){e.preventDefault();openSignin(t.getAttribute("data-signin"));return;}
+ if(t.hasAttribute("data-toast")){toast(t.getAttribute("data-toast"));return;}
  if(t.hasAttribute("data-vote")){var id=t.getAttribute("data-vote");VOTED[id]=!VOTED[id];document.querySelectorAll('[data-vote="'+id+'"]').forEach(function(b){b.setAttribute("aria-pressed",VOTED[id]);b.nextElementSibling.textContent=POSTS[id].v+(VOTED[id]?1:0);});return;}
- if(t.hasAttribute("data-ans")){var a=$("ans-"+t.getAttribute("data-ans"));var show=a.hidden;a.hidden=!show;t.setAttribute("aria-expanded",show);t.textContent=show?"Hide top answer":"Show top answer";return;}
+ if(t.hasAttribute("data-ans")){var a=t.parentNode.querySelector(".answer");var show=a.hidden;a.hidden=!show;t.setAttribute("aria-expanded",show);var mine=POSTS[t.getAttribute("data-ans")].mine;t.textContent=show?(mine?"Hide note":"Hide top answer"):(mine?"Show note":"Show top answer");return;}
+ if(t.hasAttribute("data-join")){var s=t.getAttribute("data-join");JOINED[s]=!JOINED[s];t.innerHTML=JOINED[s]?I("tick")+"Joined":"Join the Space";toast(JOINED[s]?"You joined the "+SPACE_NAME[s]+" space (concept preview)":"You left the "+SPACE_NAME[s]+" space");return;}
  if(t.hasAttribute("data-indrole")){indState.role=t.getAttribute("data-indrole");renderIndustry();return;}
  if(t.hasAttribute("data-ltype")){learnType=t.getAttribute("data-ltype");renderLearn();return;}
+ if(t.hasAttribute("data-clearlearn")){learnQuery="";$("lq").value="";renderLearn();return;}
  if(t.hasAttribute("data-term")){termIdx=+t.getAttribute("data-term");renderLearn();return;}
  if(t.hasAttribute("data-mgroup")){mktGroup=t.getAttribute("data-mgroup");renderMarket();return;}
- if(t.hasAttribute("data-watch")){var n=t.getAttribute("data-watch");WATCH[n]=!WATCH[n];renderMarket();return;}
+ if(t.hasAttribute("data-watch")){var n=t.getAttribute("data-watch");WATCH[n]=!WATCH[n];renderMarket();toast(WATCH[n]?"Watching "+n+": you’d get an alert when it moves":"Stopped watching "+n);return;}
+ if(t.hasAttribute("data-notify")){var ln=t.getAttribute("data-notify");NOTIFY[ln]=!NOTIFY[ln];renderBom();toast(NOTIFY[ln]?"Stock notification set for line "+ln:"Stock notification removed");return;}
  if(t.hasAttribute("data-space")){comm.space=t.getAttribute("data-space");renderCommunity();return;}
  if(t.hasAttribute("data-sort")){comm.sort=t.getAttribute("data-sort");renderCommunity();return;}
- if(t.id==="try-sample"){var h=$("health");h.classList.add("show");t.textContent="Sample BOM Loaded";h.scrollIntoView({behavior:"smooth",block:"start"});return;}
- if(t.id==="ask-btn"){e.preventDefault();var c=$("compose");if(c){c.focus();}return;}
+ if(t.hasAttribute("data-download")){
+  if(t.getAttribute("data-download")==="market")downloadCSV("octopart-market-index-dec-2026-sample.csv",[["Category","Group","Lead time","Stock depth (0-100)","Median price","Note"]].concat(MKT.map(function(m){return [m[0],m[1],TREND[m[2]][1],m[3],PRICE[m[4]][1],"Sample data"];})));
+  else downloadCSV("octopart-bom-health-check-sample.csv",[["Line","Part","Qty","Lifecycle","Availability","Risk"]].concat(HEALTH.map(function(h){return [h[0],h[1],h[2],h[3],h[4],h[5]];})));
+  return;}
+ if(t.hasAttribute("data-sub")){var box=t.closest(".sub-form"),em=box.querySelector('input[type="email"]'),cb=box.querySelector('input[type="checkbox"]'),msg=box.querySelector(".sub-msg");
+  msg.className="sub-msg";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){msg.classList.add("err");msg.textContent="Enter a valid email address.";em.focus();return;}
+  if(!cb.checked){msg.classList.add("err");msg.textContent="Please tick the consent box so we can email you (GDPR).";cb.focus();return;}
+  msg.classList.add("ok");msg.textContent="Thanks, you’re subscribed to "+t.getAttribute("data-sub")+". (Concept preview: no email was stored or sent.)";em.value="";cb.checked=false;return;}
+ if(t.id==="try-sample"){showHealth();t.textContent="Sample BOM Loaded";return;}
+});
+document.addEventListener("submit",function(e){
+ var f=e.target;
+ if(f.id==="composer"){e.preventDefault();var inp=$("compose"),txt=inp.value.trim();if(!txt){toast("Type your question first");inp.focus();return;}
+  var sp=$("compose-space").value||"design";userPosts++;var id="u"+userPosts;
+  POSTS[id]={s:sp,t:txt,b:"Posted just now from the concept preview.",f:"You · New member",tags:["New"],v:0,a:0,h:0,acc:false,mine:true,w:"Octopart Team",wf:"Staff",ans:"In the live Community, members who follow this space would be notified about your question. Your post stays in this browser tab only."};
+  inp.value="";comm.space=sp;comm.sort="new";renderCommunity();renderHome();toast("Posted to "+SPACE_NAME[sp]+" (concept preview)");return;}
+ var mode=f.getAttribute("data-search");if(!mode)return;e.preventDefault();
+ var q=(f.querySelector("input").value||"").trim();
+ if(mode==="learn"){learnQuery=q;renderLearn();scrollToId("learn-latest");return;}
+ if(!q){toast("Type a part number, keyword or category");f.querySelector("input").focus();return;}
+ window.open(osearch(q),"_blank","noopener");
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenus();});
+var fileInput=$("bomfile"),dz=$("dropzone");
+fileInput.addEventListener("change",function(){if(fileInput.files[0])showHealth(fileInput.files[0].name);});
+["dragenter","dragover"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("drag");});});
+["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("drag");});});
+dz.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];if(f)showHealth(f.name);});
 window.addEventListener("hashchange",route);
 
-renderHome();renderIndustry();renderRoles();renderLearn();renderMarket();renderCommunity();renderBom();
+registerAll();
+renderHome();renderIndustry();renderRoles();renderLearn();renderMarket();renderCommunity();renderBom();renderSitemap();
 route();
+window.__concept={ART:ART,VIEWS:VIEWS,POSTS:POSTS,IND:IND,RG:RG,TERMS:TERMS,route:route};
 })();
+
 </script>
 </body>
 </html>
